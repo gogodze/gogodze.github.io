@@ -26,7 +26,7 @@
   grid-template-columns: 1.3fr 1fr;
   align-items: center;
   gap: 80px;
-  padding: 52px 0 65px;
+  padding: 52px 0 44px;
 }
 .experience-intro h1 {
   font-size: clamp(50px, 5.8vw, 82px);
@@ -145,186 +145,181 @@
   padding-top: 32px;
 }
 .experience-history-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-top: 20px;
-  gap: 24px;
+  text-align: center;
 }
 .experience-history-heading h2 {
-  font-size: 34px;
+  font-size: clamp(32px, 4.2vw, 54px);
+  letter-spacing: -0.045em;
 }
-.experience-history-heading h2 > span {
-  color: #8a9083;
-}
-.experience-history-heading > p {
-  font-size: 11px;
-  line-height: 1.9;
+.experience-history-meta {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--muted);
-  padding-bottom: 4px;
+}
+.experience-history-meta > span {
+  font-weight: 600;
+  color: var(--ink);
 }
 .experience-timeline {
+  --timeline-marker: 56px;
+  --timeline-branch: clamp(22px, 3.5vw, 44px);
+  --timeline-line: #829773;
   list-style: none;
-  padding: 0;
-  margin-top: 38px;
+  max-width: 1050px;
+  margin: clamp(40px, 5vw, 68px) auto 0;
 }
 .experience-entry {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 50px;
-  border-top: 1px solid var(--line);
-  padding: 37px 0 42px;
-  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.experience-entry:nth-child(2) { animation-delay: 0.06s; }
-.experience-entry:nth-child(3) { animation-delay: 0.12s; }
-.experience-entry:nth-child(4) { animation-delay: 0.18s; }
-.experience-entry:nth-child(5) { animation-delay: 0.24s; }
-.experience-entry:nth-child(6) { animation-delay: 0.3s; }
-.experience-entry-identity {
   position: relative;
-  padding-left: 35px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--timeline-marker) minmax(0, 1fr);
+  grid-template-areas: "card marker .";
+  align-items: start;
+  column-gap: var(--timeline-branch);
+  padding-bottom: clamp(32px, 4vw, 56px);
 }
-.experience-entry-number {
+.experience-entry:nth-child(even) {
+  grid-template-areas: ". marker card";
+}
+.experience-entry:last-child {
+  padding-bottom: clamp(112px, 9vw, 150px);
+}
+.experience-entry::before,
+.experience-entry::after {
   position: absolute;
-  left: 0;
-  top: 4px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 8px;
-  color: #929e89;
+  content: "";
+  background: var(--timeline-line);
+}
+.experience-entry::before {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  transform-origin: top;
+}
+.experience-entry:first-child::before {
+  top: -20px;
+}
+.experience-entry:last-child::before {
+  bottom: auto;
+  height: calc(var(--timeline-marker) / 2);
+}
+.experience-entry::after {
+  right: 50%;
+  top: calc(var(--timeline-marker) / 2 - 1px);
+  width: calc(var(--timeline-marker) / 2 + var(--timeline-branch));
+  height: 2px;
+  transform-origin: right;
+}
+.experience-entry:nth-child(even)::after {
+  right: auto;
+  left: 50%;
+  transform-origin: left;
 }
 .experience-entry-brand {
+  grid-area: marker;
+  z-index: 1;
   display: grid;
   place-content: center;
   grid-auto-flow: column;
-  width: 43px;
-  height: 43px;
+  width: var(--timeline-marker);
+  height: var(--timeline-marker);
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-size: 21px;
+  border: 2px solid var(--timeline-line);
+  border-radius: 50%;
+  font-size: 22px;
   font-weight: 650;
   letter-spacing: -1.5px;
-  transition:
-    scale 0.3s ease,
-    border-color 0.3s ease;
 }
 .experience-entry-brand.has-logo {
   place-items: center;
   background: #fff;
 }
-.experience-entry:hover .experience-entry-brand {
-  scale: 1.06;
-  border-color: #b7c6a5;
-}
 .experience-entry-brand > img {
-  width: 32px;
-  height: 32px;
+  width: calc(var(--timeline-marker) * 0.65);
+  height: calc(var(--timeline-marker) * 0.65);
   object-fit: contain;
 }
-
 .experience-entry-brand > span {
-  color: #80996e;
-}
-.experience-entry-identity h3 {
-  margin-top: 15px;
-  font-size: 18px;
-  font-weight: 550;
-  letter-spacing: -0.5px;
-}
-.experience-project-label {
-  display: block;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-.experience-entry-identity > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  margin-top: 19px;
-  font-size: 9px;
-}
-.experience-entry-identity > a svg {
-  width: 12px;
-}
-.experience-entry-identity > a:hover {
-  color: var(--ink);
+  color: var(--timeline-line);
 }
 .experience-entry-details {
-  border-left: 1px solid var(--line);
-  padding-left: 35px;
-}
-.experience-entry-details h4 {
-  font-size: 23px;
-  line-height: 1.35;
-  letter-spacing: -0.7px;
-  font-weight: 500;
-  margin: 12px 0;
-}
-.experience-entry-details > p {
-  font-size: 12px;
-  line-height: 1.9;
-  color: var(--muted);
-  max-width: 590px;
-}
-.experience-entry-details > ul {
-  padding: 0;
-  list-style: none;
-  margin: 18px 0 21px;
-}
-.experience-entry-details > ul > li {
+  grid-area: card;
   position: relative;
-  padding-left: 15px;
-  font-size: 11px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-top: 8px;
-  max-width: 580px;
-}
-.experience-entry-details > ul > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.75em;
-  width: 4px;
-  height: 4px;
-  background: #9aa78d;
-  border-radius: 1px;
-}
-.experience-entry-details .project-tags > span {
-  font-size: 8px;
-  padding: 5px 9px;
-}
-.experience-context {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-  padding: 16px 20px;
+  z-index: 1;
+  padding: clamp(20px, 2.6vw, 32px);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 12px;
+  box-shadow: 0 12px 26px #101a1114;
+  transform-origin: right top;
 }
-.experience-closing {
+.experience-entry:nth-child(even) .experience-entry-details {
+  transform-origin: left top;
+}
+.experience-discipline {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.experience-entry-details h3 {
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.experience-entry-company {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.experience-entry-company > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.experience-entry-period {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--timeline-marker) + var(--timeline-branch) + 14px);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 30px 0 50px;
-  gap: 20px;
-}
-.experience-closing > span {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 7px;
-  letter-spacing: 1px;
+  min-height: var(--timeline-marker);
   color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  white-space: nowrap;
 }
-.experience-closing > a {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
+.experience-entry:nth-child(even) .experience-entry-period {
+  right: calc(100% + var(--timeline-marker) + var(--timeline-branch) + 14px);
+  left: auto;
+}
+.experience-entry-summary,
+.experience-entry-details > ul {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.experience-entry-summary {
+  margin-top: 16px;
+}
+.experience-entry-details > ul {
+  list-style: disc;
+  padding-left: 18px;
+  margin: 12px 0 18px;
+}
+.experience-entry-details > ul > li + li {
+  margin-top: 6px;
+}
+.experience-entry-details > ul > li::marker {
+  color: var(--timeline-line);
+}
+.experience-entry-details .project-tags > span {
   font-size: 10px;
+  padding: 4px 8px;
 }
 @media (max-width: 850px) {
   .experience-intro {
@@ -356,43 +351,28 @@
   .experience-summary dd {
     font-size: 9px;
   }
-  .experience-entry {
-    gap: 25px;
-    grid-template-columns: 1fr 1.8fr;
-  }
-  .experience-entry-details {
-    padding-left: 25px;
-  }
-  .experience-entry-details h4 {
-    font-size: 21px;
-  }
-  .experience-history-heading h2 {
-    font-size: 30px;
-  }
 }
 @media (max-width: 600px) {
-  .navigation.open {
-    gap: 14px;
-    font-size: 11px;
-  }
   .experience-page {
     padding-top: 13px;
   }
   .experience-intro {
     grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 36px 0 42px;
+    gap: 24px;
+    padding: 22px 0 30px;
   }
   .experience-intro h1 {
-    font-size: clamp(49px, 13vw, 70px);
+    font-size: clamp(37px, 10vw, 58px);
     letter-spacing: -3px;
   }
   .experience-intro-copy > p {
-    font-size: 12px;
-    max-width: 330px;
+    font-size: 14px;
+    max-width: 42ch;
   }
   .experience-intro .text-link {
-    margin-top: 21px;
+    min-height: 44px;
+    font-size: 13px;
+    margin-top: 15px;
   }
   .experience-summary {
     margin: 0 4px;
@@ -400,8 +380,8 @@
     transform: rotate(1deg);
   }
   .experience-summary-monogram {
-    font-size: 69px;
-    padding: 8px 0 14px;
+    font-size: 52px;
+    padding: 0 0 10px;
   }
   .experience-summary-monogram .experience-summary-cross {
     top: 15px;
@@ -413,7 +393,7 @@
     font-size: 11px;
   }
   .experience-summary dt {
-    font-size: 7px;
+    font-size: 9px;
   }
   .experience-summary-bottom {
     margin-inline: -23px;
@@ -423,70 +403,76 @@
   .experience-history {
     padding-top: 27px;
   }
-  .experience-history-heading {
-    display: block;
-  }
-  .experience-history-heading h2 {
-    font-size: 31px;
-  }
-  .experience-history-heading > p {
-    font-size: 11px;
-    margin-top: 16px;
-  }
+}
+
+@media (max-width: 760px) {
   .experience-timeline {
-    margin-top: 24px;
+    --timeline-marker: 36px;
+    --timeline-branch: 11px;
   }
-  .experience-entry {
-    grid-template-columns: 1fr;
-    gap: 23px;
-    padding: 28px 0 32px;
+  .experience-entry,
+  .experience-entry:nth-child(even) {
+    grid-template-columns: var(--timeline-marker) minmax(0, 1fr);
+    grid-template-areas: "marker card";
   }
-  .experience-entry-identity {
-    padding-left: 27px;
+  .experience-entry::before {
+    left: calc(var(--timeline-marker) / 2 - 1px);
   }
-  .experience-entry-identity h3 {
-    margin-top: 12px;
-    font-size: 20px;
+  .experience-entry::after,
+  .experience-entry:nth-child(even)::after {
+    right: auto;
+    left: calc(var(--timeline-marker) / 2);
+    transform-origin: left;
   }
   .experience-entry-brand {
-    width: 38px;
-    height: 38px;
-    font-size: 20px;
-  }
-  .experience-entry-identity > a {
-    margin-top: 12px;
-    font-size: 10px;
+    font-size: 18px;
   }
   .experience-entry-details {
-    padding-left: 26px;
-    margin-left: 0;
+    padding: 18px clamp(14px, 4vw, 22px);
+    transform-origin: left top;
   }
-  .experience-entry-details h4 {
-    font-size: 23px;
+  .experience-entry-summary,
+  .experience-entry-details > ul {
+    font-size: 14px;
   }
-  .experience-entry-details > p {
-    font-size: 12px;
+  .experience-entry:last-child {
+    padding-bottom: 76px;
   }
-  .experience-entry-details > ul > li {
+  .experience-entry-period {
+    position: static;
+    min-height: 0;
+    margin-top: 6px;
     font-size: 11px;
   }
-  .experience-entry-details .project-tags > span {
-    font-size: 8px;
-    padding: 5px 8px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .experience-timeline[data-animate] .experience-entry::before {
+    transition: transform 0.6s ease-out;
   }
-  .experience-context {
-    padding: 14px 16px;
-    font-size: 10px;
+  .experience-timeline[data-animate] .experience-entry::after {
+    transition: transform 0.35s 0.14s ease-out;
   }
-  .experience-closing {
-    padding-bottom: 35px;
+  .experience-timeline[data-animate] .experience-entry-brand {
+    transition: opacity 0.3s 0.12s ease-out, scale 0.4s 0.12s ease-out;
   }
-  .experience-closing > span {
-    font-size: 5px;
-    letter-spacing: 0.5px;
+  .experience-timeline[data-animate] .experience-entry-details {
+    transition:
+      opacity 0.4s 0.2s ease-out,
+      transform 0.55s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .experience-closing > a {
-    font-size: 9px;
-    gap: 6px;
+  .experience-timeline[data-animate] .experience-entry:not([data-unfolded])::before {
+    transform: scaleY(0);
+  }
+  .experience-timeline[data-animate] .experience-entry:not([data-unfolded])::after {
+    transform: scaleX(0);
+  }
+  .experience-timeline[data-animate] .experience-entry:not([data-unfolded]) .experience-entry-brand {
+    opacity: 0;
+    scale: 0.65;
+  }
+  .experience-timeline[data-animate] .experience-entry:not([data-unfolded]) .experience-entry-details {
+    opacity: 0;
+    transform: scaleX(0.86) translateY(8px);
   }
 }

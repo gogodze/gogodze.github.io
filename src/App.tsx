@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ContactPage from "./components/ContactPage";
 import Experience from "./components/Experience";
+import FaqSection from "./components/FaqSection";
 import { profile, projectFilters, projects, type Project, type ProjectFilter } from "./constants/portfolio";
 
 function Icon({ name, size = 18, ...props }: { name: string; size?: number; className?: string }) {
@@ -133,9 +134,6 @@ function Sculpture() {
           <path key={i} d={f.d} fill={f.color} stroke={f.color} strokeWidth=".5" />
         ))}
       </svg>
-      <div className="sculpture-caption">
-        <span className="tiny-cross">+</span> A LITTLE LOGIC. A LOT OF POSSIBILITY.
-      </div>
     </div>
   );
 }
@@ -172,27 +170,20 @@ const projectCount = String(projects.length).padStart(2, "0");
 
 function ProjectGallery({
   onOpen,
-  experiencePage = false,
 }: {
   onOpen: (project: Project, trigger: HTMLButtonElement) => void;
-  experiencePage?: boolean;
 }) {
   const [filter, setFilter] = useState<ProjectFilter>("All projects");
   const visibleProjects = projects.filter((project) => filter === "All projects" || project.category === filter);
 
   return (
-    <section id="work" className={experiencePage ? "work-section experience-projects shell" : "work-section shell"} aria-labelledby="work-title">
-      {!experiencePage && (
-        <div className="section-eyebrow">
-          <span /> THE SELECTED FEW <span className="section-number">01 / WORK</span>
-        </div>
-      )}
+    <section id="work" className="work-section shell" aria-labelledby="work-title">
       <div className="section-heading">
         <div>
           <h2 id="work-title">
-            {experiencePage ? "Selected projects" : <>Less talk. <span>More shipped.</span></>}
+            Less talk. <span>More shipped.</span>
           </h2>
-          {!experiencePage && <p>A few things I’ve built, broken, and made better.</p>}
+          <p>A few things I’ve built, broken, and made better.</p>
         </div>
         <div className="filter-tabs" role="group" aria-label="Filter projects">
           {projectFilters.map((f) => (
@@ -251,19 +242,120 @@ function ProjectGallery({
         target="_blank"
         rel="noreferrer"
       >
-        <Icon name="github" size={17} /> There’s more where that came from.
-        <span>
-          Visit my GitHub <Icon name="diagonal" size={14} />
+        <Icon name="github" size={20} />
+        <span>There’s more where that came from.</span>
+        <span className="github-link-action">
+          Visit my GitHub <Icon name="diagonal" size={16} />
         </span>
       </a>
     </section>
   );
 }
 
+function AboutPage() {
+  return (
+    <div id="about" className="about-page shell">
+      <section className="about-section" aria-labelledby="about-title">
+        <div className="about-main">
+          <h1 id="about-title">
+            Developer by trade.
+            <br />
+            <span>Curious by default.</span>
+          </h1>
+          <p>
+            I’m {profile.name}, a full-stack developer based in {profile.location}. I build web apps with C# and .NET, and I like seeing them through from the interface to the server they run on.
+          </p>
+          <p>
+            At Engini, I built reusable Blazor components and took features through testing and release. On contract work, I’ve worked on payments, authentication, and API performance.
+          </p>
+          <p>
+            Outside work, I build FPV drones, 3D-print prototypes, and experiment with embedded systems. I also run a homelab where I self-host services and try out deployment setups.
+          </p>
+          <a className="text-link" href="/experience/">
+            A closer look at my experience <Icon name="diagonal" size={16} />
+          </a>
+        </div>
+        <div className="about-notes">
+          <div className="note-top">
+            <span className="note-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>workbench.txt</span>
+            <Icon name="code" size={14} />
+          </div>
+          <div className="note-body">
+            <div>
+              <span>01</span>
+              <code>
+                <i>const</i> workbench = {"{"}
+              </code>
+            </div>
+            <div>
+              <span>02</span>
+              <code>
+                {" "}
+                location: <em>"Tbilisi"</em>,
+              </code>
+            </div>
+            <div>
+              <span>03</span>
+              <code>
+                {" "}
+                build: <em>"FPV drones"</em>,
+              </code>
+            </div>
+            <div>
+              <span>04</span>
+              <code>
+                {" "}
+                print: <em>"3D prototypes"</em>,
+              </code>
+            </div>
+            <div>
+              <span>05</span>
+              <code>
+                {" "}
+                host: <em>"Homelab services"</em>,
+              </code>
+            </div>
+            <div>
+              <span>06</span>
+              <code>
+                {" "}
+                tinker: <em>"Embedded systems"</em>
+              </code>
+            </div>
+            <div>
+              <span>07</span>
+              <code>{"};"}</code>
+            </div>
+            <div className="note-comment">
+              <span>08</span>
+              <code>// Always a work in progress.</code>
+            </div>
+          </div>
+          <div className="note-footer">
+            <span>
+              <span className="note-status-dot" /> All systems curious
+            </span>
+            <span>
+              UTF-8 <Icon name="check" size={12} />
+            </span>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function App() {
   const isExperience = document.body.dataset.page === "experience";
   const isContact = document.body.dataset.page === "contact";
-  const homePrefix = isExperience || isContact ? "/" : "";
+  const isFaq = document.body.dataset.page === "faq";
+  const isAbout = document.body.dataset.page === "about";
+  const homePrefix = isExperience || isContact || isFaq || isAbout ? "/" : "";
   const [dark, setDark] = useState(() => {
     try {
       return sessionStorage.getItem("portfolio-theme") !== "light";
@@ -353,7 +445,7 @@ export default function App() {
           <span className="wordmark-line" />
           <span className="wordmark-name">{profile.name}</span>
         </a>
-        <nav className={menuOpen ? "navigation open" : "navigation"} aria-label="Main navigation">
+        <nav id="main-navigation" className={menuOpen ? "navigation open" : "navigation"} aria-label="Main navigation">
           <a href={`${homePrefix}#work`} onClick={() => setMenuOpen(false)}>
             Work <span aria-hidden="true">{projectCount}</span>
           </a>
@@ -364,8 +456,11 @@ export default function App() {
           >
             Experience
           </a>
-          <a href={`${homePrefix}#about`} onClick={() => setMenuOpen(false)}>
+          <a href="/about/" aria-current={isAbout ? "page" : undefined} onClick={() => setMenuOpen(false)}>
             About
+          </a>
+          <a href="/faq/" aria-current={isFaq ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+            Q&amp;A
           </a>
           <a href="/contact/" aria-current={isContact ? "page" : undefined} onClick={() => setMenuOpen(false)}>
             Contact
@@ -386,6 +481,7 @@ export default function App() {
             className="mobile-menu theme-toggle"
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
+            aria-controls="main-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <Icon name={menuOpen ? "close" : "menu"} />
@@ -396,11 +492,12 @@ export default function App() {
       <main id="content" tabIndex={-1}>
         {isContact ? (
           <ContactPage time={time} copied={copied} onCopy={copyEmail} />
+        ) : isAbout ? (
+          <AboutPage />
+        ) : isFaq ? (
+          <FaqSection />
         ) : isExperience ? (
-          <>
-            <Experience />
-            <ProjectGallery onOpen={openProject} experiencePage />
-          </>
+          <Experience />
         ) : (
           <>
             <section className="hero shell">
@@ -410,7 +507,7 @@ export default function App() {
                   <div className="available">
                     <span /> Open to interesting projects <Icon name="diagonal" size={12} />
                   </div>
-                  <div className="hero-intro">INDEPENDENT DEVELOPER & CREATIVE THINKER</div>
+                  <div className="hero-intro">INDEPENDENT DEVELOPER &amp; CREATIVE THINKER</div>
                   <h1>
                     Good code.
                     <br />
@@ -427,162 +524,66 @@ export default function App() {
                     <a href="/experience/" className="button button-outline-lime">
                       Work experience <Icon name="diagonal" size={17} />
                     </a>
-                    <a href="#about" className="hero-about">
+                    <a href="/about/" className="hero-about">
                       A little about me <Icon name="arrow" size={15} />
                     </a>
                   </div>
                 </div>
-                <Sculpture />
-                <div className="floating-label label-code">
-                  <span className="float-icon">
-                    <Icon name="code" size={18} />
-                  </span>
-                  <div>
-                    Built with intention<span>From the first line.</span>
+                <div className="hero-sculpture">
+                  <Sculpture />
+                  <div className="floating-label label-code">
+                    <span className="float-icon">
+                      <Icon name="code" size={18} />
+                    </span>
+                    <div>
+                      Built with intention<span>From the first line.</span>
+                    </div>
+                    <span className="label-plus">+</span>
                   </div>
-                  <span className="label-plus">+</span>
-                </div>
-                <div className="floating-label label-detail">
-                  <span className="small-spark">✳</span> A thing for the details.
+                  <div className="floating-label label-detail">
+                    <span className="small-spark">✳</span> A thing for the details.
+                  </div>
                 </div>
                 <div className="hero-bottom">
                   <span>
-                    <span className="location-mark" /> BASED IN GEORGIA{" "}
-                    <span className="hero-divider">/</span> BUILDING EVERYWHERE
+                    <span className="location-mark" /> Tbilisi, Georgia
                   </span>
+                  <div className="stack-items">
+                    <span>
+                      <b className="dotnet" aria-hidden="true">.N</b> .NET
+                    </span>
+                    <span>
+                      <b className="csharp">C#</b>
+                    </span>
+                    <span>
+                      <span className="react-mark" aria-hidden="true">⚛</span> React
+                    </span>
+                    <span>
+                      <b className="ts-mark" aria-hidden="true">TS</b> TypeScript
+                    </span>
+                    <span>
+                      <Icon name="layers" size={21} /> Blazor
+                    </span>
+                    <span>
+                      <Icon name="code" size={21} /> Python
+                    </span>
+                  </div>
                   <a href="#work">
-                    SCROLL TO EXPLORE <Icon name="down" size={13} />
+                    Scroll <Icon name="down" size={13} />
                   </a>
                 </div>
               </div>
             </section>
-            <div className="stack-strip shell">
-              <span className="stack-heading">GOOD IDEAS. THE RIGHT TOOLS.</span>
-              <div className="stack-items">
-                <span>
-                  <b className="dotnet">.N</b> .NET
-                </span>
-                <span>
-                  <b className="csharp">C#</b>
-                </span>
-                <span>
-                  <span className="react-mark">⚛</span> React
-                </span>
-                <span>
-                  <b className="ts-mark">TS</b> TypeScript
-                </span>
-                <span>
-                  <Icon name="layers" size={21} /> Blazor
-                </span>
-                <span>
-                  <Icon name="code" size={21} /> Python
-                </span>
-              </div>
-              <span className="stack-end">
-                AND ALWAYS LEARNING <Icon name="diagonal" size={13} />
-              </span>
-            </div>
 
             <ProjectGallery onOpen={openProject} />
-
-            <section id="about" className="about-section shell">
-              <div className="about-main">
-                <div className="section-eyebrow">
-                  <span /> THE PERSON BEHIND THE PIXELS
-                </div>
-                <h2>
-                  Developer by trade.
-                  <br />
-                  <span>Curious by default.</span>
-                </h2>
-                <p>I’m {profile.name}, a software developer based in {profile.location}. I study computer science at Georgian American University.</p>
-                <p>I like seeing a project through from the interface to the server it runs on. Outside work, that same curiosity usually leads back to my workbench or homelab.</p>
-                <a className="text-link" href="/experience/">
-                  A closer look at my experience <Icon name="diagonal" size={16} />
-                </a>
-              </div>
-              <div className="about-notes">
-                <div className="note-top">
-                  <span className="note-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>workbench.txt</span>
-                  <Icon name="code" size={14} />
-                </div>
-                <div className="note-body">
-                  <div>
-                    <span>01</span>
-                    <code>
-                      <i>const</i> workbench = {"{"}
-                    </code>
-                  </div>
-                  <div>
-                    <span>02</span>
-                    <code>
-                      {" "}
-                      location: <em>"Tbilisi"</em>,
-                    </code>
-                  </div>
-                  <div>
-                    <span>03</span>
-                    <code>
-                      {" "}
-                      build: <em>"FPV drones"</em>,
-                    </code>
-                  </div>
-                  <div>
-                    <span>04</span>
-                    <code>
-                      {" "}
-                      print: <em>"3D prototypes"</em>,
-                    </code>
-                  </div>
-                  <div>
-                    <span>05</span>
-                    <code>
-                      {" "}
-                      host: <em>"Homelab services"</em>,
-                    </code>
-                  </div>
-                  <div>
-                    <span>06</span>
-                    <code>
-                      {" "}
-                      tinker: <em>"Embedded systems"</em>
-                    </code>
-                  </div>
-                  <div>
-                    <span>07</span>
-                    <code>{"};"}</code>
-                  </div>
-                  <div className="note-comment">
-                    <span>08</span>
-                    <code>// Always a work in progress.</code>
-                  </div>
-                </div>
-                <div className="note-footer">
-                  <span>
-                    <span className="status-dot" /> All systems curious
-                  </span>
-                  <span>
-                    UTF-8 <Icon name="check" size={12} />
-                  </span>
-                </div>
-              </div>
-            </section>
           </>
         )}
 
-        {!isContact && (
+        {!isContact && !isExperience && (
           <section id="contact" className="contact-section shell">
             <div className="contact-card">
               <div className="contact-glow" />
               <div>
-                <div className="section-eyebrow">
-                  <span /> NEXT UP: YOUR IDEA
-                </div>
                 <h2>
                   Something in mind?
                   <br />
@@ -598,7 +599,7 @@ export default function App() {
                   {profile.email} <Icon name={copied ? "check" : "copy"} size={14} />
                 </button>
                 <span className="copy-status" role="status">
-                  {copied ? "Email copied to clipboard" : "DIRECT EMAIL & INQUIRIES"}
+                  {copied ? "Email copied to clipboard" : ""}
                 </span>
               </div>
             </div>
@@ -606,23 +607,21 @@ export default function App() {
         )}
       </main>
       <footer className="footer shell">
-        <div>
-          <a className="wordmark" href="/">
-            dg<span>.</span>
-          </a>
-          <span>Thoughtfully designed. Carefully built.</span>
-        </div>
+        <a className="footer-brand" href="/" aria-label={`${profile.name} home`}>
+          <span className="wordmark" aria-hidden="true">dg<span>.</span></span>
+          <span>{profile.name}</span>
+        </a>
         <span className="footer-time">
           TBILISI <span>{time} GET</span>
         </span>
-        <div>
+        <div className="footer-links">
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub <Icon name="diagonal" size={12} />
           </a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
             LinkedIn <Icon name="diagonal" size={12} />
           </a>
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span className="footer-copyright">© {new Date().getFullYear()} {profile.name}</span>
           <a href="#" className="back-top" aria-label="Back to top">
             <Icon name="down" size={15} />
           </a>

@@ -17,7 +17,9 @@ export default function ContactFormPopup({ open, onClose }: ContactFormPopupProp
 
     if (open && !dialog.open) {
       dialog.showModal();
-      dialog.querySelector<HTMLInputElement>("input[name='name']")?.focus();
+      if (window.matchMedia("(pointer: fine)").matches) {
+        dialog.querySelector<HTMLInputElement>("input[name='name']")?.focus();
+      }
     }
     if (!open && dialog.open) dialog.close();
 
@@ -60,9 +62,6 @@ export default function ContactFormPopup({ open, onClose }: ContactFormPopupProp
         </svg>
       </button>
       <div className="contact-popup-head">
-        <div className="section-eyebrow">
-          <span /> SEND A MESSAGE
-        </div>
         <h2 id={titleId}>
           Let’s talk
           <br />

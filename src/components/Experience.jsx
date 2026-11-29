@@ -1,7 +1,34 @@
+import { useLayoutEffect, useRef } from "react";
 import { experience, profile } from "../constants/portfolio";
 import "./experience.css";
 
 export default function Experience() {
+  const timelineRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          entry.target.setAttribute("data-unfolded", "");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: "0px 0px -48px 0px" });
+
+    timeline.setAttribute("data-animate", "");
+    for (const entry of timeline.children) {
+      observer.observe(entry);
+    }
+
+    return () => {
+      observer.disconnect();
+      timeline.removeAttribute("data-animate");
+    };
+  }, []);
+
   return (
     <div className="experience-page shell">
       <a href="/" className="experience-back">
@@ -12,9 +39,6 @@ export default function Experience() {
       </a>
       <section className="experience-intro" aria-labelledby="experience-title">
         <div className="experience-intro-copy">
-          <div className="section-eyebrow">
-            <span /> THE WORK BEHIND THE WORK
-          </div>
           <h1 id="experience-title">
             Built through
             <br />
@@ -29,9 +53,6 @@ export default function Experience() {
           </a>
         </div>
         <aside className="experience-summary" aria-label="Experience at a glance">
-          <div className="experience-summary-top">
-            <span className="status-dot" /> AT A GLANCE <span>DG / 01</span>
-          </div>
           <div className="experience-summary-monogram" aria-hidden="true">
             dg<span>.</span>
             <span className="experience-summary-cross">+</span>
@@ -50,7 +71,6 @@ export default function Experience() {
               <dd>C# / .NET / React</dd>
             </div>
           </dl>
-          <div className="experience-summary-bottom">THOUGHTFUL INTERFACES. SOLID FOUNDATIONS.</div>
         </aside>
       </section>
 
@@ -59,42 +79,33 @@ export default function Experience() {
         className="experience-history"
         aria-labelledby="history-title"
       >
-        <div className="section-eyebrow">
-          <span /> EMPLOYMENT & CONTRACTS
-          <span className="section-number">EXPERIENCE / {String(experience.length).padStart(2, "0")}</span>
-        </div>
         <div className="experience-history-heading">
-          <h2 id="history-title">
-            Work experience.
-            <br />
-            <span>2022–2026</span>
-          </h2>
-          <p>
-            Roles, responsibilities, and what I shipped.
+          <h2 id="history-title">Work experience.</h2>
+          <p className="experience-history-meta">
+            <span>2022–2026</span> · {experience.length} roles across full-time, contract, and freelance work
           </p>
         </div>
-        <ol className="experience-timeline" role="list">
-          {experience.map((entry, index) => (
+        <ol ref={timelineRef} className="experience-timeline" role="list">
+          {experience.map((entry) => (
             <li className="experience-entry" key={entry.company}>
-              <div className="experience-entry-identity">
-                <span className="experience-entry-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <div
-                  className={entry.logo ? "experience-entry-brand has-logo" : "experience-entry-brand"}
-                  aria-hidden="true"
-                >
-                  {entry.logo ? (
-                    <img src={entry.logo} alt="" width="32" height="32" />
-                  ) : (
-                    <>{entry.mark}<span>.</span></>
-                  )}
-                </div>
-                <h3>{entry.company}</h3>
-                <p className="experience-project-label">{entry.engagement} · {entry.period}</p>
+              <div
+                className={entry.logo ? "experience-entry-brand has-logo" : "experience-entry-brand"}
+                aria-hidden="true"
+              >
+                {entry.logo ? (
+                  <img src={entry.logo} alt="" width="36" height="36" />
+                ) : (
+                  <>{entry.mark}<span>.</span></>
+                )}
               </div>
               <article className="experience-entry-details">
-                <div className="section-eyebrow">{entry.discipline.toUpperCase()}</div>
-                <h4>{entry.role}</h4>
-                <p>{entry.summary}</p>
+                <p className="experience-discipline">{entry.discipline}</p>
+                <h3>{entry.role}</h3>
+                <p className="experience-entry-company">
+                  {entry.company} <span>· {entry.engagement}</span>
+                </p>
+                <p className="experience-entry-period">{entry.period}</p>
+                <p className="experience-entry-summary">{entry.summary}</p>
                 <ul>
                   {entry.highlights.map((item) => (
                     <li key={item}>{item}</li>
@@ -109,19 +120,7 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <p className="experience-context">
-          B.S. in Computer Science · Georgian American University · 2023–2027
-        </p>
       </section>
-      <div className="experience-closing">
-        <span>ALWAYS SOMETHING NEW TO LEARN.</span>
-        <a href="#work">
-          See the finished work
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 18 18 6M6 6h12v12" />
-          </svg>
-        </a>
-      </div>
     </div>
   );
 }
