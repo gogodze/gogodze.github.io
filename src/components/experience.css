@@ -1,0 +1,492 @@
+.navigation a[aria-current="page"] {
+  color: #789265;
+}
+.experience-page {
+  padding-top: 18px;
+}
+.experience-intro,
+.experience-history {
+  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.experience-history {
+  animation-delay: 0.08s;
+}
+.experience-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.experience-back:hover {
+  color: var(--ink);
+}
+.experience-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 80px;
+  padding: 52px 0 65px;
+}
+.experience-intro h1 {
+  font-size: clamp(50px, 5.8vw, 82px);
+  letter-spacing: -3.8px;
+  line-height: 1.04;
+  margin: 24px 0;
+}
+.experience-intro h1 > span {
+  color: #849777;
+}
+.experience-intro-copy > p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.experience-intro .text-link {
+  font-size: 10px;
+  gap: 24px;
+  margin-top: 27px;
+}
+.experience-summary {
+  position: relative;
+  overflow: hidden;
+  background: #172a20;
+  color: #e5ecdf;
+  border: 1px solid #364937;
+  border-radius: 13px;
+  padding: 24px 27px 0;
+  transform: rotate(2deg);
+  box-shadow: 0 12px 30px #172a2010;
+  transition:
+    translate 0.4s ease,
+    scale 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.experience-summary:hover {
+  translate: 0 -6px;
+  scale: 1.015;
+  box-shadow: 0 18px 34px #172a201c;
+}
+.experience-summary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 90% 10%, #96bd7933, transparent 65%);
+}
+.experience-summary-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a2b69a;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 7px;
+  letter-spacing: 1px;
+  position: relative;
+}
+.experience-summary-top > span:last-child {
+  margin-left: auto;
+  opacity: 0.5;
+}
+.experience-summary-monogram {
+  position: relative;
+  font-size: 83px;
+  letter-spacing: -8px;
+  line-height: 1.4;
+  font-weight: 650;
+  padding: 16px 0 20px;
+  color: #c5e5a7;
+}
+.experience-summary-monogram > span:first-child {
+  color: #819a70;
+}
+.experience-summary-monogram .experience-summary-cross {
+  position: absolute;
+  right: 3px;
+  top: 31px;
+  font-size: 38px;
+  font-weight: 400;
+  color: #8ea77c;
+}
+.experience-summary dl {
+  position: relative;
+}
+.experience-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  border-top: 1px solid #b3c3a421;
+  padding: 13px 0;
+}
+.experience-summary dt {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 6px;
+  letter-spacing: 0.8px;
+  color: #94a78b;
+}
+.experience-summary dd {
+  font-size: 10px;
+}
+.experience-summary-bottom {
+  position: relative;
+  margin: 8px -27px 0;
+  padding: 14px 27px;
+  border-top: 1px solid #b3c3a421;
+  background: #bed0ab07;
+  backdrop-filter: blur(12px);
+  color: #8ba17f;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+.experience-history {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.experience-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 20px;
+  gap: 24px;
+}
+.experience-history-heading h2 {
+  font-size: 34px;
+}
+.experience-history-heading h2 > span {
+  color: #8a9083;
+}
+.experience-history-heading > p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+.experience-timeline {
+  list-style: none;
+  padding: 0;
+  margin-top: 38px;
+}
+.experience-entry {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 50px;
+  border-top: 1px solid var(--line);
+  padding: 37px 0 42px;
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.experience-entry:nth-child(2) { animation-delay: 0.06s; }
+.experience-entry:nth-child(3) { animation-delay: 0.12s; }
+.experience-entry:nth-child(4) { animation-delay: 0.18s; }
+.experience-entry:nth-child(5) { animation-delay: 0.24s; }
+.experience-entry:nth-child(6) { animation-delay: 0.3s; }
+.experience-entry-identity {
+  position: relative;
+  padding-left: 35px;
+}
+.experience-entry-number {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8px;
+  color: #929e89;
+}
+.experience-entry-brand {
+  display: grid;
+  place-content: center;
+  grid-auto-flow: column;
+  width: 43px;
+  height: 43px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -1.5px;
+  transition:
+    scale 0.3s ease,
+    border-color 0.3s ease;
+}
+.experience-entry-brand.has-logo {
+  place-items: center;
+  background: #fff;
+}
+.experience-entry:hover .experience-entry-brand {
+  scale: 1.06;
+  border-color: #b7c6a5;
+}
+.experience-entry-brand > img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.experience-entry-brand > span {
+  color: #80996e;
+}
+.experience-entry-identity h3 {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.5px;
+}
+.experience-project-label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.experience-entry-identity > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  margin-top: 19px;
+  font-size: 9px;
+}
+.experience-entry-identity > a svg {
+  width: 12px;
+}
+.experience-entry-identity > a:hover {
+  color: var(--ink);
+}
+.experience-entry-details {
+  border-left: 1px solid var(--line);
+  padding-left: 35px;
+}
+.experience-entry-details h4 {
+  font-size: 23px;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+.experience-entry-details > p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 590px;
+}
+.experience-entry-details > ul {
+  padding: 0;
+  list-style: none;
+  margin: 18px 0 21px;
+}
+.experience-entry-details > ul > li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 8px;
+  max-width: 580px;
+}
+.experience-entry-details > ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 4px;
+  height: 4px;
+  background: #9aa78d;
+  border-radius: 1px;
+}
+.experience-entry-details .project-tags > span {
+  font-size: 8px;
+  padding: 5px 9px;
+}
+.experience-context {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.experience-closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0 50px;
+  gap: 20px;
+}
+.experience-closing > span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.experience-closing > a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 10px;
+}
+@media (max-width: 850px) {
+  .experience-intro {
+    gap: 35px;
+    padding-top: 40px;
+  }
+  .experience-intro h1 {
+    font-size: 55px;
+    letter-spacing: -3px;
+  }
+  .experience-intro-copy > p {
+    font-size: 11px;
+  }
+  .experience-intro .desktop-break {
+    display: none;
+  }
+  .experience-summary {
+    padding: 20px 19px 0;
+  }
+  .experience-summary-bottom {
+    margin-inline: -19px;
+    padding-inline: 19px;
+    font-size: 5px;
+    letter-spacing: 0.7px;
+  }
+  .experience-summary-top {
+    font-size: 6px;
+  }
+  .experience-summary dd {
+    font-size: 9px;
+  }
+  .experience-entry {
+    gap: 25px;
+    grid-template-columns: 1fr 1.8fr;
+  }
+  .experience-entry-details {
+    padding-left: 25px;
+  }
+  .experience-entry-details h4 {
+    font-size: 21px;
+  }
+  .experience-history-heading h2 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 600px) {
+  .navigation.open {
+    gap: 14px;
+    font-size: 11px;
+  }
+  .experience-page {
+    padding-top: 13px;
+  }
+  .experience-intro {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 36px 0 42px;
+  }
+  .experience-intro h1 {
+    font-size: clamp(49px, 13vw, 70px);
+    letter-spacing: -3px;
+  }
+  .experience-intro-copy > p {
+    font-size: 12px;
+    max-width: 330px;
+  }
+  .experience-intro .text-link {
+    margin-top: 21px;
+  }
+  .experience-summary {
+    margin: 0 4px;
+    padding: 20px 23px 0;
+    transform: rotate(1deg);
+  }
+  .experience-summary-monogram {
+    font-size: 69px;
+    padding: 8px 0 14px;
+  }
+  .experience-summary-monogram .experience-summary-cross {
+    top: 15px;
+  }
+  .experience-summary-top {
+    font-size: 7px;
+  }
+  .experience-summary dd {
+    font-size: 11px;
+  }
+  .experience-summary dt {
+    font-size: 7px;
+  }
+  .experience-summary-bottom {
+    margin-inline: -23px;
+    padding-inline: 23px;
+    font-size: 6px;
+  }
+  .experience-history {
+    padding-top: 27px;
+  }
+  .experience-history-heading {
+    display: block;
+  }
+  .experience-history-heading h2 {
+    font-size: 31px;
+  }
+  .experience-history-heading > p {
+    font-size: 11px;
+    margin-top: 16px;
+  }
+  .experience-timeline {
+    margin-top: 24px;
+  }
+  .experience-entry {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding: 28px 0 32px;
+  }
+  .experience-entry-identity {
+    padding-left: 27px;
+  }
+  .experience-entry-identity h3 {
+    margin-top: 12px;
+    font-size: 20px;
+  }
+  .experience-entry-brand {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+  .experience-entry-identity > a {
+    margin-top: 12px;
+    font-size: 10px;
+  }
+  .experience-entry-details {
+    padding-left: 26px;
+    margin-left: 0;
+  }
+  .experience-entry-details h4 {
+    font-size: 23px;
+  }
+  .experience-entry-details > p {
+    font-size: 12px;
+  }
+  .experience-entry-details > ul > li {
+    font-size: 11px;
+  }
+  .experience-entry-details .project-tags > span {
+    font-size: 8px;
+    padding: 5px 8px;
+  }
+  .experience-context {
+    padding: 14px 16px;
+    font-size: 10px;
+  }
+  .experience-closing {
+    padding-bottom: 35px;
+  }
+  .experience-closing > span {
+    font-size: 5px;
+    letter-spacing: 0.5px;
+  }
+  .experience-closing > a {
+    font-size: 9px;
+    gap: 6px;
+  }
+}
