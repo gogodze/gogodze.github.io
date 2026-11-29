@@ -73,23 +73,6 @@ const topics = [
     body: "Hi Davit,\n\n",
   },
 ];
-const questions = [
-  {
-    question: "What can we build together?",
-    answer:
-      "Full-stack web applications, .NET backends, Blazor interfaces, storefronts, and creative React experiences are all in my wheelhouse. If your idea doesn’t fit neatly into a category, that’s a good reason to talk.",
-  },
-  {
-    question: "What should I include in my first message?",
-    answer:
-      "A short introduction, what you’re hoping to build, and any timeline or budget you have in mind are a great start. You don’t need a polished brief — we can work out the details together.",
-  },
-  {
-    question: "What happens after I reach out?",
-    answer:
-      "We’ll start with a conversation about your idea, what you need, and whether we’re a good fit. From there, we can discuss scope, approach, and next steps. No commitment needed to say hello.",
-  },
-];
 
 export default function ContactPage({
   time,
@@ -118,9 +101,6 @@ export default function ContactPage({
       </a>
       <section className="contact-page-intro" aria-labelledby="contact-page-title">
         <div className="contact-intro-copy">
-          <div className="section-eyebrow">
-            <span /> GOOD THINGS START WITH A CONVERSATION
-          </div>
           <h1 id="contact-page-title">
             A little hello.
             <br />
@@ -136,12 +116,6 @@ export default function ContactPage({
         </div>
         <div className="contact-postcard" aria-label="Based in Georgia, connecting everywhere">
           <div className="postcard-grid" />
-          <div className="postcard-top">
-            <span>
-              <span className="status-dot" /> OPEN TO INTERESTING CONVERSATIONS
-            </span>
-            <span>DG—003</span>
-          </div>
           <div className="postcard-orbit orbit-a" />
           <div className="postcard-orbit orbit-b" />
           <div className="postcard-letter" aria-hidden="true">
@@ -168,9 +142,7 @@ export default function ContactPage({
             <ContactIcon name="mail" size={14} /> A note from Tbilisi.
           </div>
           <div className="postcard-bottom">
-            <span>
-              GEORGIA <span className="postcard-route">————→</span> EVERYWHERE
-            </span>
+            <span>Tbilisi</span>
             <span>{time || "—"} GET</span>
           </div>
         </div>
@@ -178,9 +150,6 @@ export default function ContactPage({
 
       <section id="conversation" className="contact-desk" aria-labelledby="conversation-title">
         <div className="conversation-card">
-          <div className="section-eyebrow">
-            <span /> 01 / START SOMEWHERE
-          </div>
           <h2 id="conversation-title">What’s on your mind?</h2>
           <p className="conversation-subtitle">Pick a starting point. We’ll take it from there.</p>
           <div className="conversation-topics" role="group" aria-label="Conversation topic">
@@ -198,7 +167,6 @@ export default function ContactPage({
             ))}
           </div>
           <div className="conversation-preview" aria-live="polite">
-            <div className="conversation-preview-label">A GOOD PLACE TO START</div>
             <p>{selected.description}</p>
             <span>{selected.prompt}</span>
           </div>
@@ -221,9 +189,6 @@ export default function ContactPage({
         </div>
         <ContactFormPopup open={formOpen} onClose={closeForm} />
         <aside className="contact-direct" aria-labelledby="direct-title">
-          <div className="section-eyebrow">
-            <span /> 02 / THE DIRECT ROUTE
-          </div>
           <h2 id="direct-title">
             Straight to
             <br />
@@ -244,7 +209,7 @@ export default function ContactPage({
             </button>
           </div>
           <div className="contact-copy-feedback" role="status">
-            {copied ? "Copied. One step closer to hello." : "EMAIL IS THE BEST WAY TO REACH ME."}
+            {copied ? "Copied. One step closer to hello." : ""}
           </div>
           <a
             className="contact-github"
@@ -272,52 +237,6 @@ export default function ContactPage({
           </div>
         </aside>
       </section>
-
-      <section className="contact-faq" aria-labelledby="contact-faq-title">
-        <div>
-          <div className="section-eyebrow">
-            <span /> BEFORE YOU HIT SEND
-          </div>
-          <h2 id="contact-faq-title">
-            A few things
-            <br />
-            <span>you might wonder.</span>
-          </h2>
-          <p>Less guesswork. A better first conversation.</p>
-        </div>
-        <div className="contact-faq-list">
-          {questions.map((item, i) => (
-            <details key={item.question}>
-              <summary>
-                <span className="faq-number">0{i + 1}</span>
-                {item.question}
-                <span className="faq-toggle">
-                  <ContactIcon name="plus" size={17} />
-                </span>
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-      <div className="contact-signoff">
-        <div className="contact-signoff-mark" aria-hidden="true">
-          <svg
-            width="25"
-            height="25"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          >
-            <path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" />
-          </svg>
-        </div>
-        <span>THANKS FOR STOPPING BY.</span>
-        <a href="/#work">
-          See what we could build <ContactIcon name="arrow" size={14} />
-        </a>
-      </div>
     </div>
   );
 }

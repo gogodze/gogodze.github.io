@@ -1,16 +1,13 @@
 .contact-page {
   padding-top: 18px;
+  padding-bottom: clamp(24px, 4vw, 48px);
 }
 .contact-page-intro,
-.contact-desk,
-.contact-faq {
+.contact-desk {
   animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .contact-desk {
   animation-delay: 0.08s;
-}
-.contact-faq {
-  animation-delay: 0.14s;
 }
 .contact-back {
   display: inline-flex;
@@ -470,95 +467,6 @@
   margin-top: 5px;
   color: var(--muted);
 }
-.contact-faq {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 75px;
-  padding: 55px 0 45px;
-}
-.contact-faq h2 {
-  font-size: 30px;
-  line-height: 1.2;
-  margin-top: 20px;
-}
-.contact-faq h2 > span {
-  color: #8a9083;
-}
-.contact-faq > div > p {
-  font-size: 10px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-top: 14px;
-}
-.contact-faq-list {
-  border-top: 1px solid var(--line);
-}
-.contact-faq-list details {
-  border-bottom: 1px solid var(--line);
-}
-.contact-faq-list summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 23px 0;
-  cursor: pointer;
-  list-style: none;
-  font-size: 12px;
-  font-weight: 500;
-}
-.contact-faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.contact-faq-list summary:focus-visible {
-  outline: 2px solid #64a887;
-  outline-offset: 4px;
-}
-.faq-number {
-  font-size: 7px;
-  color: #9ca98e;
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 400;
-}
-.faq-toggle {
-  margin-left: auto;
-  color: #8a9a7e;
-  transition: transform 0.2s;
-}
-.contact-faq-list details[open] .faq-toggle {
-  transform: rotate(45deg);
-}
-.contact-faq-list details > p {
-  font-size: 11px;
-  line-height: 1.9;
-  color: var(--muted);
-  padding: 0 25px 23px 28px;
-  max-width: 580px;
-}
-.contact-signoff {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 3px;
-}
-.contact-signoff-mark {
-  color: #90a17e;
-}
-.contact-signoff > span {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 6px;
-  letter-spacing: 1px;
-  color: var(--muted);
-}
-.contact-signoff > a {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 9px;
-}
 .dark-mode .conversation-topics > button[aria-pressed="true"] {
   background: #36472e;
   border-color: #667959;
@@ -597,9 +505,6 @@
   .direct-email-row > a {
     font-size: 17px;
     gap: 10px;
-  }
-  .contact-faq {
-    gap: 40px;
   }
 }
 @media (max-width: 760px) {
@@ -709,17 +614,6 @@
     line-height: 1.6;
     font-size: 7px;
   }
-  .contact-faq {
-    grid-template-columns: 1fr 1.3fr;
-    gap: 25px;
-  }
-  .contact-faq h2 {
-    font-size: 26px;
-  }
-  .contact-faq-list summary {
-    gap: 11px;
-    font-size: 11px;
-  }
 }
 @media (max-width: 600px) {
   .contact-page {
@@ -727,11 +621,11 @@
   }
   .contact-page-intro {
     grid-template-columns: 1fr;
-    padding: 36px 0 36px;
-    gap: 33px;
+    padding: 26px 0 30px;
+    gap: 24px;
   }
   .contact-intro-copy h1 {
-    font-size: clamp(40px, 10.5vw, 60px);
+    font-size: clamp(34px, 9.2vw, 54px);
     letter-spacing: -2.6px;
     margin-top: 22px;
   }
@@ -740,14 +634,16 @@
     letter-spacing: 0.7px;
   }
   .contact-intro-copy > p {
-    font-size: 12px;
-    max-width: 340px;
+    font-size: 14px;
+    max-width: 40ch;
   }
   .contact-intro-copy .text-link {
-    margin-top: 22px;
+    min-height: 44px;
+    font-size: 13px;
+    margin-top: 14px;
   }
   .contact-postcard {
-    min-height: 332px;
+    min-height: 270px;
     margin-inline: 3px;
     transform: rotate(1deg);
   }
@@ -759,12 +655,12 @@
   .postcard-letter {
     width: 175px;
     height: 181px;
-    top: 62px;
+    top: 44px;
   }
   .postcard-envelope {
     width: 225px;
     height: 132px;
-    top: 140px;
+    top: 106px;
   }
   .envelope-seal {
     top: 53px;
@@ -773,7 +669,7 @@
     left: calc(50% - 21px);
   }
   .postcard-note {
-    top: 254px;
+    top: 212px;
     right: 15px;
     padding: 9px 12px;
     font-size: 7px;
@@ -788,48 +684,58 @@
     grid-template-columns: 1fr;
   }
   .conversation-card {
-    padding: 27px 23px;
+    padding: 22px clamp(14px, 5vw, 23px);
   }
   .conversation-card h2 {
-    font-size: 28px;
+    font-size: 26px;
+    margin-top: 0;
   }
   .conversation-subtitle {
-    font-size: 10px;
+    font-size: 14px;
   }
   .conversation-topics {
-    flex-direction: row;
-    margin-top: 23px;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 18px;
+    gap: 8px;
   }
   .conversation-topics > button {
-    font-size: 8px;
+    min-height: 44px;
+    font-size: 12px;
     padding: 8px;
-    gap: 4px;
+    gap: 5px;
+    text-align: left;
   }
   .conversation-preview {
-    min-height: 144px;
+    min-height: 0;
   }
   .conversation-preview p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .conversation-preview > span {
-    font-size: 10px;
+    font-size: 13px;
   }
   .conversation-action .button {
-    font-size: 10px;
-    padding-inline: 16px;
-    gap: 28px;
+    min-height: 44px;
+    width: 100%;
+    font-size: 13px;
+    padding-inline: 12px;
+    gap: 9px;
   }
   .conversation-action > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .contact-direct {
     border-left: 0;
     border-top: 1px solid var(--line);
-    padding: 27px 23px;
+    padding: 22px clamp(14px, 5vw, 23px);
   }
   .contact-direct h2 {
-    font-size: 31px;
+    font-size: 28px;
+    margin-top: 0;
+  }
+  .contact-direct > p {
+    font-size: 14px;
   }
   .direct-email-row {
     flex-wrap: nowrap;
@@ -838,14 +744,17 @@
   }
   .direct-email-row > a {
     font-size: clamp(17px, 5.2vw, 23px);
-    gap: 13px;
+    min-height: 44px;
+    gap: 8px;
   }
   .direct-email-row > button {
+    width: 44px;
+    height: 44px;
     margin-left: auto;
   }
   .contact-copy-feedback {
-    font-size: 5.5px;
-    letter-spacing: 0.5px;
+    font-size: 10px;
+    letter-spacing: normal;
   }
   .contact-github {
     padding-block: 18px;
@@ -860,42 +769,11 @@
   .contact-local > span:last-child {
     font-size: 16px;
   }
-  .contact-faq {
+}
+
+@media (max-width: 400px) {
+  .conversation-topics {
     grid-template-columns: 1fr;
-    padding: 36px 0;
-    gap: 25px;
-  }
-  .contact-faq h2 {
-    font-size: 30px;
-    margin-top: 17px;
-  }
-  .contact-faq > div > p {
-    font-size: 11px;
-    margin-top: 12px;
-  }
-  .contact-faq-list summary {
-    font-size: 12px;
-    padding-block: 21px;
-    gap: 14px;
-  }
-  .contact-faq-list details > p {
-    padding-left: 25px;
-    font-size: 11px;
-  }
-  .contact-signoff {
-    flex-wrap: wrap;
-    column-gap: 10px;
-    row-gap: 14px;
-    padding-block: 20px;
-  }
-  .contact-signoff > span {
-    font-size: 5.5px;
-    letter-spacing: 0.7px;
-  }
-  .contact-signoff > a {
-    margin-left: 35px;
-    font-size: 9px;
-    width: 100%;
   }
 }
 
@@ -1099,7 +977,30 @@
   }
 
   .contact-popup .modal-close {
-    top: 16px;
-    right: 16px;
+    position: sticky;
+    top: 0;
+    right: auto;
+    margin: 0 0 -44px auto;
+  }
+  .contact-popup-head {
+    padding-right: 48px;
+  }
+  .contact-popup-head p {
+    font-size: 13px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 16px;
+  }
+  .contact-form label > span {
+    font-size: 11px;
+  }
+  .contact-form .button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .contact-form-trigger {
+    min-height: 44px;
+    padding-top: 0;
   }
 }
