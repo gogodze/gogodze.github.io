@@ -1,0 +1,19 @@
+# Davit Gogodze
+
+> Davit Gogodze is a full-stack software developer in Tbilisi, Georgia, working with .NET, Blazor, React, and Kubernetes. Explore his work experience and projects.
+
+## Portfolio
+
+- [Davit Gogodze](https://gogodze.dev/): Davit Gogodze is a full-stack software developer in Tbilisi, Georgia, working with .NET, Blazor, React, and Kubernetes. Explore his work experience and projects.
+- [Work Experience](https://gogodze.dev/experience/): Work experience of Davit Gogodze, including production frontend engineering and full-stack ASP.NET Core development.
+- [About](https://gogodze.dev/about/): About Davit Gogodze, a full-stack developer in Tbilisi working with C# and .NET.
+- [Q&A](https://gogodze.dev/faq/): Answers from Davit Gogodze about project inquiries and working together.
+- [Contact](https://gogodze.dev/contact/): Contact Davit Gogodze about software development roles, contracts, and projects.
+
+## Projects
+
+- [MM Boxing Club](https://gogodze.dev/projects/mm-boxing-club/): I built a Georgian and English website for a boxing gym in Tbilisi, with an interactive 3D ring, a class timetable, and membership information.
+- [BloomAroma](https://gogodze.dev/projects/bloomaroma/): I helped deploy and maintain the live application using Kubernetes and Traefik, worked with the business owner on maintenance, and fixed backend and integration bugs.
+- [Zebracraft](https://gogodze.dev/projects/zebracraft/): I designed a modular .NET backend with ASP.NET Identity and PostgreSQL, containerized the application with Docker, and deployed it using Kubernetes and Traefik.
+- [Store Project](https://gogodze.dev/projects/store/): I built a .NET store backend using vertical slice architecture, EF Core, and SQLite, added token-based authentication, and packaged it for deployment with Docker.
+- [Homelab](https://gogodze.dev/projects/homelab/): I run a homelab to self-host services, manage Linux servers, and try out deployment setups.
