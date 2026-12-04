@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import sculpture from "./assets/sculpture.webp";
 import ContactPage from "./components/ContactPage";
 import Experience from "./components/Experience";
 import FaqSection from "./components/FaqSection";
-import { profile, projectFilters, projects, type Project, type ProjectFilter } from "./constants/portfolio";
+import { homelab, profile, projects, type Project } from "./constants/portfolio";
+import { projectPath, type Page } from "./site";
 
 function Icon({ name, size = 18, ...props }: { name: string; size?: number; className?: string }) {
   const paths: Record<string, React.ReactNode> = {
@@ -85,55 +87,10 @@ function Icon({ name, size = 18, ...props }: { name: string; size?: number; clas
 }
 
 function Sculpture() {
-  const faces = useMemo(() => {
-    const rotate = (x: number, y: number, z: number) => {
-      const a = 0.85,
-        b = -0.56;
-      const yy = y * Math.cos(a) - z * Math.sin(a);
-      const zz = y * Math.sin(a) + z * Math.cos(a);
-      return [x * Math.cos(b) + zz * Math.sin(b), yy, -x * Math.sin(b) + zz * Math.cos(b)];
-    };
-    const point = (u: number, v: number) =>
-      rotate(
-        (1.45 + 0.61 * Math.cos(v)) * Math.cos(u),
-        (1.45 + 0.61 * Math.cos(v)) * Math.sin(u),
-        0.61 * Math.sin(v),
-      );
-    const result = [];
-    const U = 100,
-      V = 36;
-    for (let i = 0; i < U; i++)
-      for (let j = 0; j < V; j++) {
-        const u = (i / U) * Math.PI * 2,
-          v = (j / V) * Math.PI * 2;
-        const pts = [
-          point(u, v),
-          point(u + (Math.PI * 2) / U, v),
-          point(u + (Math.PI * 2) / U, v + (Math.PI * 2) / V),
-          point(u, v + (Math.PI * 2) / V),
-        ];
-        const n = rotate(Math.cos(u) * Math.cos(v), Math.sin(u) * Math.cos(v), Math.sin(v));
-        const light = Math.max(0, n[0] * -0.45 + n[1] * -0.6 + n[2] * 0.65);
-        const shine = Math.pow(light, 8);
-        const color = `rgb(${Math.round(24 + light * 74 + shine * 115)},${Math.round(58 + light * 100 + shine * 85)},${Math.round(39 + light * 65 + shine * 100)})`;
-        result.push({
-          d:
-            pts.map((p, k) => `${k ? "L" : "M"}${250 + p[0] * 100},${250 + p[1] * 100}`).join(" ") +
-            "Z",
-          z: pts.reduce((s, p) => s + p[2], 0),
-          color,
-        });
-      }
-    return result.sort((a, b) => a.z - b.z);
-  }, []);
   return (
     <div className="sculpture-wrap" aria-hidden="true">
       <div className="orb-glow" />
-      <svg className="sculpture" viewBox="0 0 500 500">
-        {faces.map((f, i) => (
-          <path key={i} d={f.d} fill={f.color} stroke={f.color} strokeWidth=".5" />
-        ))}
-      </svg>
+      <img className="sculpture" src={sculpture} width={1000} height={1000} alt="" />
     </div>
   );
 }
@@ -142,7 +99,7 @@ function ProjectPreview({
   preview,
   decorative = false,
 }: {
-  preview: Project["preview"];
+  preview: NonNullable<Project["preview"]>;
   decorative?: boolean;
 }) {
   return (
@@ -168,14 +125,7 @@ function ProjectPreview({
 
 const projectCount = String(projects.length).padStart(2, "0");
 
-function ProjectGallery({
-  onOpen,
-}: {
-  onOpen: (project: Project, trigger: HTMLButtonElement) => void;
-}) {
-  const [filter, setFilter] = useState<ProjectFilter>("All projects");
-  const visibleProjects = projects.filter((project) => filter === "All projects" || project.category === filter);
-
+function ProjectGallery() {
   return (
     <section id="work" className="work-section shell" aria-labelledby="work-title">
       <div className="section-heading">
@@ -185,35 +135,27 @@ function ProjectGallery({
           </h2>
           <p>A few things I’ve built, broken, and made better.</p>
         </div>
-        <div className="filter-tabs" role="group" aria-label="Filter projects">
-          {projectFilters.map((f) => (
-            <button
-              key={f}
-              className={filter === f ? "active" : ""}
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-            >
-              {f}
-              {f === "All projects" && <span aria-hidden="true">{projectCount}</span>}
-            </button>
-          ))}
-        </div>
+        <a className="text-link" href={projectPath(homelab)}>
+          My homelab <Icon name="arrow" size={15} />
+        </a>
       </div>
       <div className="project-grid">
-        {visibleProjects.map((project) => (
+        {projects.map((project, index) => (
           <article className="project-card" key={project.id}>
-            <button
-              className="preview-button"
-              onClick={(event) => onOpen(project, event.currentTarget)}
-              aria-label={`View ${project.title} project`}
-            >
-              <ProjectPreview preview={project.preview} decorative />
-              <span className="preview-open">
-                <Icon name="diagonal" size={19} />
-              </span>
-            </button>
+            {project.preview && (
+              <a
+                className="preview-button"
+                href={projectPath(project)}
+                aria-label={`Read about ${project.title}`}
+              >
+                <ProjectPreview preview={project.preview} decorative />
+                <span className="preview-open">
+                  <Icon name="diagonal" size={19} />
+                </span>
+              </a>
+            )}
             <div className="project-meta">
-              <span>{String(projects.indexOf(project) + 1).padStart(2, "0")} <span className="meta-line" /> {project.type}</span>
+              <span>{String(index + 1).padStart(2, "0")} <span className="meta-line" /> {project.type}</span>
               {(project.demoUrl || project.url) && (
                 <a
                   href={project.demoUrl ?? project.url}
@@ -225,9 +167,7 @@ function ProjectGallery({
                 </a>
               )}
             </div>
-            <button className="project-title" onClick={(event) => onOpen(project, event.currentTarget)}>
-              {project.title}
-            </button>
+            <h3><a className="project-title" href={projectPath(project)}>{project.title}</a></h3>
             <div className="project-tags">
               {project.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
@@ -269,7 +209,7 @@ function AboutPage() {
             At Engini, I built reusable Blazor components and took features through testing and release. On contract work, I’ve worked on payments, authentication, and API performance.
           </p>
           <p>
-            Outside work, I build FPV drones, 3D-print prototypes, and experiment with embedded systems. I also run a homelab where I self-host services and try out deployment setups.
+            Outside work, I build FPV drones, 3D-print prototypes, and experiment with embedded systems. I also run a <a className="inline-link" href={projectPath(homelab)}>homelab</a> where I self-host services and try out deployment setups.
           </p>
           <a className="text-link" href="/experience/">
             A closer look at my experience <Icon name="diagonal" size={16} />
@@ -350,46 +290,74 @@ function AboutPage() {
   );
 }
 
-export default function App() {
-  const isExperience = document.body.dataset.page === "experience";
-  const isContact = document.body.dataset.page === "contact";
-  const isFaq = document.body.dataset.page === "faq";
-  const isAbout = document.body.dataset.page === "about";
-  const homePrefix = isExperience || isContact || isFaq || isAbout ? "/" : "";
-  const [dark, setDark] = useState(() => {
-    try {
-      return sessionStorage.getItem("portfolio-theme") !== "light";
-    } catch {
-      return true;
-    }
-  });
+function ProjectPage({ project }: { project: Project }) {
+  return (
+    <article className="project-page shell" aria-labelledby="project-page-title">
+      <a className="experience-back" href="/#work">
+        <Icon name="arrow" size={16} className="project-back-arrow" /> Back to work
+      </a>
+      <header className="project-page-header">
+        <p className="section-eyebrow">{project.type}</p>
+        <h1 id="project-page-title">{project.title}</h1>
+        <p className="project-page-summary">{project.description}</p>
+        <div className="project-tags">
+          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+        </div>
+        {(project.url || project.demoUrl) && (
+          <div className="project-page-links">
+            {project.demoUrl && (
+              <a className="button" href={project.demoUrl}>
+                View live demo <Icon name="diagonal" size={16} />
+              </a>
+            )}
+            {project.url && (
+              <a className="button" href={project.url}>
+                {project.url.startsWith("https://github.com/") ? "View code on GitHub" : "Visit project"}
+                <Icon name="diagonal" size={16} />
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+      {project.preview && <ProjectPreview preview={project.preview} />}
+      <section className="project-page-notes" aria-labelledby="project-notes-title">
+        <h2 id="project-notes-title">{project.id === homelab.id ? "What I use it for" : "Project notes"}</h2>
+        {project.notes.map((note) => <p key={note}>{note}</p>)}
+        <a className="text-link" href={profile.studio.url}>
+          {profile.studio.name} <Icon name="diagonal" size={16} />
+        </a>
+      </section>
+    </article>
+  );
+}
+
+export default function App({ page, year }: { page: Page; year: number }) {
+  const isExperience = page.kind === "experience";
+  const isContact = page.kind === "contact";
+  const isFaq = page.kind === "faq";
+  const isAbout = page.kind === "about";
+  const homePrefix = page.kind === "home" ? "" : "/";
+  const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selected, setSelected] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
   const [time, setTime] = useState("");
-  const modalRef = useRef<HTMLDialogElement>(null);
-  const projectTrigger = useRef<HTMLButtonElement>(null);
 
-  const openProject = (project: Project, trigger: HTMLButtonElement) => {
-    projectTrigger.current = trigger;
-    setSelected(project);
-  };
+  useEffect(() => {
+    setDark(!document.documentElement.classList.contains("light-mode"));
+  }, []);
+
   const toggleTheme = () => {
     const nextDark = !dark;
     setDark(nextDark);
+    document.documentElement.classList.toggle("light-mode", !nextDark);
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", nextDark ? "#151b17" : "#f7f7f2");
     try {
       sessionStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
     } catch {
       // The theme toggle still works when browser storage is unavailable.
     }
   };
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("light-mode", !dark);
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#151b17" : "#f7f7f2");
-  }, [dark]);
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -410,19 +378,6 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
   useEffect(() => {
-    if (!selected || !modalRef.current) return;
-    const dialog = modalRef.current;
-    const previousOverflow = document.body.style.overflow;
-    dialog.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      dialog.close();
-      document.body.style.overflow = previousOverflow;
-      projectTrigger.current?.focus();
-    };
-  }, [selected]);
-
-  useEffect(() => {
     if (!copied) return;
     const timeout = setTimeout(() => setCopied(false), 2500);
     return () => clearTimeout(timeout);
@@ -437,7 +392,7 @@ export default function App() {
     }
   };
   return (
-    <div className={`site ${dark ? "dark-mode" : ""}`}>
+    <div className="site">
       <a className="skip-link" href="#content">Skip to content</a>
       <header className="header shell">
         <a className="wordmark" href="/" aria-label={`${profile.name} home`}>
@@ -498,6 +453,8 @@ export default function App() {
           <FaqSection />
         ) : isExperience ? (
           <Experience />
+        ) : page.project ? (
+          <ProjectPage project={page.project} />
         ) : (
           <>
             <section className="hero shell">
@@ -514,7 +471,7 @@ export default function App() {
                     Great <span>experiences.</span>
                   </h1>
                   <p>
-                    I’m {profile.firstName}, a full-stack developer working with C# and .NET.
+                    I’m {profile.name}, a full-stack developer working with C# and .NET.
                     <br className="desktop-break" /> {profile.intro}
                   </p>
                   <div className="hero-buttons">
@@ -575,7 +532,7 @@ export default function App() {
               </div>
             </section>
 
-            <ProjectGallery onOpen={openProject} />
+            <ProjectGallery />
           </>
         )}
 
@@ -621,67 +578,12 @@ export default function App() {
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
             LinkedIn <Icon name="diagonal" size={12} />
           </a>
-          <span className="footer-copyright">© {new Date().getFullYear()} {profile.name}</span>
+          <span className="footer-copyright">© {year} {profile.name}</span>
           <a href="#" className="back-top" aria-label="Back to top">
             <Icon name="down" size={15} />
           </a>
         </div>
       </footer>
-      {selected && (
-        <dialog
-          ref={modalRef}
-          className="project-modal"
-          aria-labelledby="modal-title"
-          onCancel={(event) => {
-            event.preventDefault();
-            setSelected(null);
-          }}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              const bounds = event.currentTarget.getBoundingClientRect();
-              if (
-                event.clientX < bounds.left || event.clientX > bounds.right ||
-                event.clientY < bounds.top || event.clientY > bounds.bottom
-              ) setSelected(null);
-            }
-          }}
-        >
-          <button
-            autoFocus
-            className="modal-close"
-            onClick={() => setSelected(null)}
-            aria-label="Close project details"
-          >
-            <Icon name="close" />
-          </button>
-          <ProjectPreview preview={selected.preview} />
-          <div className="modal-content">
-            <div className="section-eyebrow">{selected.type}</div>
-            <h2 id="modal-title">{selected.title}</h2>
-            <p>{selected.description}</p>
-            <div className="project-tags">
-              {selected.tags.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-            {(selected.url || selected.demoUrl) && (
-              <div className="project-modal-links">
-                {selected.demoUrl && (
-                  <a className="button" href={selected.demoUrl} target="_blank" rel="noreferrer">
-                    View live demo <Icon name="diagonal" size={16} />
-                  </a>
-                )}
-                {selected.url && (
-                  <a className="button" href={selected.url} target="_blank" rel="noreferrer">
-                    {selected.url.startsWith("https://github.com/") ? "View code on GitHub" : "Visit project"}
-                    <Icon name="diagonal" size={16} />
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-        </dialog>
-      )}
     </div>
   );
 }

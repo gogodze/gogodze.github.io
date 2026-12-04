@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { experience, profile } from "../constants/portfolio";
 import "./experience.css";
 
 export default function Experience() {
   const timelineRef = useRef(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const timeline = timelineRef.current;
     if (!timeline || !("IntersectionObserver" in window)) return;
 
