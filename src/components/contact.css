@@ -467,7 +467,7 @@
   margin-top: 5px;
   color: var(--muted);
 }
-.dark-mode .conversation-topics > button[aria-pressed="true"] {
+html:not(.light-mode) .conversation-topics > button[aria-pressed="true"] {
   background: #36472e;
   border-color: #667959;
   color: #c7ddb8;
@@ -947,16 +947,16 @@
   color: #8a4b3a;
 }
 
-.dark-mode .contact-form input:hover,
-.dark-mode .contact-form textarea:hover {
+html:not(.light-mode) .contact-form input:hover,
+html:not(.light-mode) .contact-form textarea:hover {
   border-color: #667959;
 }
 
-.dark-mode .contact-form-status.is-success {
+html:not(.light-mode) .contact-form-status.is-success {
   color: #a8c994;
 }
 
-.dark-mode .contact-form-status.is-error {
+html:not(.light-mode) .contact-form-status.is-error {
   color: #d4a090;
 }
 

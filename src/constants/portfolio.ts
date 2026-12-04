@@ -1,11 +1,7 @@
-import pythonDatabaseScreenshot from "../assets/projects/python-database-reader.webp";
-import onlineStoreManagerScreenshot from "../assets/projects/online-store-manager.webp";
 import zebracraftScreenshot from "../assets/projects/zebracraft.webp";
 import storeScreenshot from "../assets/projects/store.webp";
-import portfolioScreenshot from "../assets/projects/personal.webp";
-import workflowScreenshot from "../assets/projects/workflow.webp";
 import bloomaromaScreenshot from "../assets/projects/bloomaroma.webp";
-import sudokuScreenshot from "../assets/sudoku.png";
+import boxingScreenshot from "../assets/projects/boxing.webp";
 import enginiLogo from "../assets/employers/engini.png";
 import childFamilySocietyLogo from "../assets/employers/child-family-society.png";
 import childrenOfGeorgiaLogo from "../assets/employers/children-of-georgia.png";
@@ -13,8 +9,10 @@ import mavefundLogo from "../assets/employers/mavefund.png";
 
 export const profile = {
   name: 'Davit Gogodze',
-  firstName: 'Davit',
   location: 'Tbilisi, Georgia',
+  jobTitle: 'Full-stack Software Developer',
+  skills: ['.NET', 'Blazor', 'React', 'Kubernetes', 'DevOps'],
+  studio: { name: 'Studio Kvali', url: 'https://studiokvali.com/' },
   intro: 'I build web interfaces, APIs, and the infrastructure they run on.',
   email: 'david@gogodze.dev',
   github: 'https://github.com/gogodze',
@@ -114,17 +112,14 @@ export const experience: Experience[] = [
   },
 ];
 
-export const projectFilters = ["All projects", "Web apps", "Experiments"] as const;
-export type ProjectFilter = (typeof projectFilters)[number];
-
 export type Project = {
   id: string;
   title: string;
-  category: Exclude<ProjectFilter, "All projects">;
   type: string;
   description: string;
   tags: string[];
-  preview: {
+  notes: string[];
+  preview?: {
     image: string;
     label: string;
     alt: string;
@@ -137,131 +132,93 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "zebracraft",
-    title: "Zebracraft",
-    category: "Web apps",
-    type: "3D printing · Full-stack",
-    description: "I designed a modular .NET backend with ASP.NET Identity and PostgreSQL, containerized the application with Docker, and deployed it using Kubernetes and Traefik.",
-    tags: ["ASP.NET Core", "PostgreSQL", "Kubernetes"],
+    id: "mm-boxing-club",
+    title: "MM Boxing Club",
+    type: "Boxing gym website",
+    description: "I built a Georgian and English website for a boxing gym in Tbilisi, with an interactive 3D ring, a class timetable, and membership information.",
+    notes: [
+      "The site gives the gym a place to publish its training timetable and membership information in Georgian and English.",
+      "I built an interactive boxing ring for the homepage and organized the practical information into pages visitors can reach when they want to check a class or membership.",
+    ],
+    tags: ["3D", "Bilingual"],
     preview: {
-      image: zebracraftScreenshot,
-      label: "zebracraft.xyz",
-      alt: "Zebracraft homepage with a 3D printer and a link to the product catalogue",
-      width: 1120,
-      height: 638,
+      image: boxingScreenshot,
+      label: "mmboxingclub.ge",
+      alt: "MM Boxing Club homepage with orange lettering and two boxers in a 3D ring",
+      width: 1200,
+      height: 675,
     },
-    url: "https://zebracraft.xyz",
+    url: "https://mmboxingclub.ge/en/",
   },
   {
     id: "bloomaroma",
-    title: "Bloomaroma",
-    category: "Web apps",
+    title: "BloomAroma",
     type: "Production support",
     description: "I helped deploy and maintain the live application using Kubernetes and Traefik, worked with the business owner on maintenance, and fixed backend and integration bugs.",
+    notes: [
+      "BloomAroma is a live fragrance catalogue. My role was production support, working with the owner on deployments, hosting, and maintenance.",
+      "I helped set up the Kubernetes deployment and Traefik routing. I also investigated and fixed backend and integration bugs as they came up in production.",
+    ],
     tags: ["Kubernetes", "Traefik"],
     preview: {
       image: bloomaromaScreenshot,
       label: "bloomaroma.ge",
       alt: "BloomAroma storefront showing the fragrance catalogue and featured products",
-      width: 1120,
-      height: 638,
+      width: 1200,
+      height: 675,
     },
     url: "https://bloomaroma.ge/",
   },
   {
-    id: "portfolio",
-    title: "gogodze.dev",
-    category: "Web apps",
-    type: "Personal site · React",
-    description: "My portfolio started as a React and Three.js project in 2024. I adapted a Figma design for this version and added the work history behind the projects.",
-    tags: ["React", "Vite", "GitHub Pages"],
+    id: "zebracraft",
+    title: "Zebracraft",
+    type: "3D printing · Full-stack",
+    description: "I designed a modular .NET backend with ASP.NET Identity and PostgreSQL, containerized the application with Docker, and deployed it using Kubernetes and Traefik.",
+    notes: [
+      "Zebracraft is a web platform for custom 3D printing, with a catalogue that lets customers browse models before getting in touch.",
+      "On the backend, I organized the domain around separate modules and used MediatR to keep reads and writes separate. EF Core and PostgreSQL handle persistence, and ASP.NET Identity and JWT handle authentication.",
+      "I packaged the application with Docker and deployed it on Kubernetes. Traefik routes public traffic to the application.",
+    ],
+    tags: ["ASP.NET Core", "PostgreSQL", "Kubernetes"],
     preview: {
-      image: portfolioScreenshot,
-      label: "gogodze.dev",
-      alt: "Davit Gogodze portfolio homepage with its green sculpture and work links",
-      width: 1120,
-      height: 638,
+      image: zebracraftScreenshot,
+      label: "zebracraft.xyz",
+      alt: "Zebracraft homepage showing a purple and green 3D-printed vase",
+      width: 1200,
+      height: 675,
     },
-    url: "https://github.com/gogodze/gogodze.github.io",
+    url: "https://zebracraft.xyz",
   },
   {
     id: "store",
     title: "Store Project",
-    category: "Web apps",
     type: "Commerce · Open source",
     description: "I built a .NET store backend using vertical slice architecture, EF Core, and SQLite, added token-based authentication, and packaged it for deployment with Docker.",
+    notes: [
+      "Store Project is an open-source commerce application. I grouped features into vertical slices and used MediatR to separate commands from queries.",
+      "I chose SQLite with EF Core for a lightweight setup. I added token-based authentication and packaged the app with Docker so the demo and local setup could use the same deployment approach.",
+    ],
     tags: ["ASP.NET Core", "EF Core", "SQLite"],
     preview: {
       image: storeScreenshot,
       label: "store.gogodze.dev",
       alt: "Store Project demo homepage with a shopping cart beside the shop introduction",
-      width: 1120,
-      height: 638,
+      width: 1200,
+      height: 675,
     },
     demoUrl: "https://store.gogodze.dev/",
     url: "https://github.com/gogodze/StoreProject",
   },
-  {
-    id: "workflow",
-    title: "Blazor Workflow Editor",
-    category: "Experiments",
-    type: "Engineering task for Engini",
-    description: "I built a drag-and-drop workflow editor in two working days. I used Blazor.Diagrams for graph editing and created reusable components for nodes, edges, and configuration panels.",
-    tags: ["Blazor WebAssembly", "Blazor.Diagrams"],
-    preview: {
-      image: workflowScreenshot,
-      label: "Blazor Workflow Editor",
-      alt: "Workflow Editor demonstration showing connected nodes and a configuration panel",
-      width: 1120,
-      height: 434,
-    },
-    url: "https://github.com/gogodze/mini-workflow-builder",
-  },
-  {
-    id: "sudoku",
-    title: "Sudoku",
-    category: "Experiments",
-    type: "Mobile app · Open source",
-    description: "I built a React Native Sudoku game with a custom board generator and mistake tracking.",
-    tags: ["React Native", "TypeScript"],
-    preview: {
-      image: sudokuScreenshot,
-      label: "Sudoku for React Native",
-      alt: "Sudoku game showing the nine-by-nine grid and mistake counter",
-      width: 668,
-      height: 729,
-    },
-    url: "https://github.com/gogodze/sudoku",
-  },
-  {
-    id: "python-database-reader",
-    title: "Python Database Reader",
-    category: "Experiments",
-    type: "Desktop app · University project",
-    description: "I built a Tkinter desktop app for creating, reading, updating, and deleting records in a SQLite database.",
-    tags: ["Python", "Tkinter", "SQLite"],
-    preview: {
-      image: pythonDatabaseScreenshot,
-      label: "TkManager",
-      alt: "Tkinter database app sign-in screen with a colorful abstract background",
-      width: 1000,
-      height: 528,
-    },
-    url: "https://github.com/gogodze/TkManager",
-  },
-  {
-    id: "online-store-manager",
-    title: "Online Store Manager",
-    category: "Experiments",
-    type: "ASP.NET MVC · Certification exercise",
-    description: "I built an authenticated ASP.NET MVC app for managing records in a sample store database. The project ranked in the top three by score in an Azure certification exercise.",
-    tags: ["C#", "ASP.NET MVC", "ADO.NET"],
-    preview: {
-      image: onlineStoreManagerScreenshot,
-      label: "Online Store Manager",
-      alt: "Online Store Manager sign-in form centered on a dark blue patterned background",
-      width: 1120,
-      height: 520,
-    },
-  },
 ];
+
+export const homelab: Project = {
+  id: "homelab",
+  title: "Homelab",
+  type: "Self-hosted infrastructure",
+  description: "I run a homelab to self-host services, manage Linux servers, and try out deployment setups.",
+  notes: [
+    "The homelab is where I practice the operational side of running software. I use it to work through containerized deployments, service routing, and day-to-day server administration.",
+    "It gives me a place to try changes in a setup I control and understand how the pieces fit together before I use similar approaches in production.",
+  ],
+  tags: ["Linux", "Docker", "Kubernetes", "DevOps"],
+};
