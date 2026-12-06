@@ -269,10 +269,16 @@ h1 > span {
   padding: 15px 48px;
   border-top: 1px solid #a0b49a1c;
   color: #93a391;
-  font-size: 7px;
+  font-size: 9px;
   letter-spacing: 1.2px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "SansSerif", monospace;
 }
+
+.hero-bottom > :only-child {
+  grid-column: 2;
+  justify-self: center;
+}
+
 .hero-bottom > span {
   display: flex;
   align-items: center;
@@ -1566,47 +1572,6 @@ main {
 .about-main .text-link {
   font-size: 13px;
 }
-.about-notes {
-  align-self: center;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  transform: rotate(-1.5deg);
-  overflow: hidden;
-  box-shadow: 5px 8px 0 #a5b5930b;
-  transition:
-    translate 0.4s ease,
-    scale 0.4s ease,
-    box-shadow 0.4s ease;
-}
-.about-notes:hover {
-  translate: 0 -4px;
-  scale: 1.012;
-  box-shadow: 5px 14px 0 #a5b59314;
-}
-.note-top {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 15px;
-  border-bottom: 1px solid var(--line);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: var(--muted);
-}
-.note-top > .material-icon {
-  margin-left: auto;
-}
-.note-dots {
-  display: flex;
-  gap: 4px;
-}
-.note-dots > i {
-  width: 5px;
-  height: 5px;
-  border: 1px solid #bfc7b8;
-  border-radius: 50%;
-}
 .note-body {
   padding: 22px 18px;
   font-family: "IBM Plex Mono", monospace;
@@ -1636,21 +1601,6 @@ main {
 }
 .note-body .note-comment code {
   color: #abb29f;
-}
-.note-footer {
-  border-top: 1px solid var(--line);
-  padding: 10px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: "IBM Plex Mono", monospace;
-  color: var(--muted);
-  font-size: 10px;
-}
-.note-footer > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 .note-status-dot {
   display: inline-block;

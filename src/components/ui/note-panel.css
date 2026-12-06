@@ -1,0 +1,58 @@
+.note-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 5px 8px 0 #a5b5930b;
+  align-self: center;
+  transform: rotate(-1.5deg);
+  overflow: hidden;
+  transition:
+    translate 0.4s ease,
+    scale 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.note-panel:hover {
+  translate: 0 -4px;
+  scale: 1.012;
+  box-shadow: 5px 14px 0 #a5b59314;
+}
+.note-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.note-top-end {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+}
+.note-dots {
+  display: flex;
+  gap: 4px;
+}
+.note-dots > i {
+  width: 5px;
+  height: 5px;
+  border: 1px solid #bfc7b8;
+  border-radius: 50%;
+}
+.note-footer {
+  border-top: 1px solid var(--line);
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--muted);
+  font-size: 10px;
+}
+.note-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

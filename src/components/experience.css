@@ -47,98 +47,26 @@
   gap: 24px;
   margin-top: 27px;
 }
-.experience-summary {
-  position: relative;
-  overflow: hidden;
-  background: #172a20;
-  color: #e5ecdf;
-  border: 1px solid #364937;
-  border-radius: 13px;
-  padding: 24px 27px 0;
-  transform: rotate(2deg);
-  box-shadow: 0 12px 30px #172a2010;
-  transition:
-    translate 0.4s ease,
-    scale 0.4s ease,
-    box-shadow 0.4s ease;
+.experience-summary-fields.note-body {
+  display: grid;
+  gap: 12px;
+  padding-block: clamp(20px, 3vw, 32px);
+  line-height: 1.7;
+  font-size: 12px;
 }
-.experience-summary:hover {
-  translate: 0 -6px;
-  scale: 1.015;
-  box-shadow: 0 18px 34px #172a201c;
-}
-.experience-summary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 90% 10%, #96bd7933, transparent 65%);
-}
-.experience-summary-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #a2b69a;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 7px;
-  letter-spacing: 1px;
-  position: relative;
-}
-.experience-summary-top > span:last-child {
-  margin-left: auto;
-  opacity: 0.5;
-}
-.experience-summary-monogram {
-  position: relative;
-  font-size: 83px;
-  letter-spacing: -8px;
-  line-height: 1.4;
-  font-weight: 650;
-  padding: 16px 0 20px;
-  color: #c5e5a7;
-}
-.experience-summary-monogram > span:first-child {
-  color: #819a70;
-}
-.experience-summary-monogram .experience-summary-cross {
-  position: absolute;
-  right: 3px;
-  top: 31px;
-  font-size: 38px;
-  font-weight: 400;
-  color: #8ea77c;
-}
-.experience-summary dl {
-  position: relative;
-}
-.experience-summary dl > div {
-  display: flex;
-  justify-content: space-between;
+.experience-summary-fields.note-body > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
   align-items: baseline;
-  gap: 14px;
-  border-top: 1px solid #b3c3a421;
-  padding: 13px 0;
 }
-.experience-summary dt {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 6px;
-  letter-spacing: 0.8px;
-  color: #94a78b;
+.experience-summary-fields dt {
+  color: var(--muted);
 }
-.experience-summary dd {
-  font-size: 10px;
+.experience-summary-fields dd {
+  color: #526d47;
 }
-.experience-summary-bottom {
-  position: relative;
-  margin: 8px -27px 0;
-  padding: 14px 27px;
-  border-top: 1px solid #b3c3a421;
-  background: #bed0ab07;
-  backdrop-filter: blur(12px);
-  color: #8ba17f;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 6px;
-  letter-spacing: 1px;
+html:not(.light-mode) .experience-summary-fields dd {
+  color: #aec69b;
 }
 .experience-history {
   border-top: 1px solid var(--line);
@@ -231,9 +159,12 @@
   font-weight: 650;
   letter-spacing: -1.5px;
 }
-.experience-entry-brand.has-logo {
+.experience-entry-brand.has-artwork {
   place-items: center;
   background: #fff;
+}
+.experience-entry-brand.has-artwork > .material-icon {
+  color: #24352b;
 }
 .experience-entry-brand > img {
   width: calc(var(--timeline-marker) * 0.65);
@@ -336,21 +267,6 @@
   .experience-intro .desktop-break {
     display: none;
   }
-  .experience-summary {
-    padding: 20px 19px 0;
-  }
-  .experience-summary-bottom {
-    margin-inline: -19px;
-    padding-inline: 19px;
-    font-size: 5px;
-    letter-spacing: 0.7px;
-  }
-  .experience-summary-top {
-    font-size: 6px;
-  }
-  .experience-summary dd {
-    font-size: 9px;
-  }
 }
 @media (max-width: 600px) {
   .experience-page {
@@ -375,30 +291,10 @@
     margin-top: 15px;
   }
   .experience-summary {
-    margin: 0 4px;
-    padding: 20px 23px 0;
-    transform: rotate(1deg);
+    margin-inline: 3px;
   }
-  .experience-summary-monogram {
-    font-size: 52px;
-    padding: 0 0 10px;
-  }
-  .experience-summary-monogram .experience-summary-cross {
-    top: 15px;
-  }
-  .experience-summary-top {
-    font-size: 7px;
-  }
-  .experience-summary dd {
-    font-size: 11px;
-  }
-  .experience-summary dt {
-    font-size: 9px;
-  }
-  .experience-summary-bottom {
-    margin-inline: -23px;
-    padding-inline: 23px;
-    font-size: 6px;
+  .experience-summary-fields.note-body > div {
+    grid-template-columns: 6.5em minmax(0, 1fr);
   }
   .experience-history {
     padding-top: 27px;
