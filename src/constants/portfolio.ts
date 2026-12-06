@@ -1,3 +1,4 @@
+import { type IconName } from "../components/ui/Icon";
 import zebracraftScreenshot from "../assets/projects/zebracraft.webp";
 import storeScreenshot from "../assets/projects/store.webp";
 import bloomaromaScreenshot from "../assets/projects/bloomaroma.webp";
@@ -25,6 +26,7 @@ type Experience = {
   engagement: string;
   mark: string;
   logo?: string;
+  icon?: IconName;
   discipline: string;
   summary: string;
   highlights: string[];
@@ -54,6 +56,7 @@ export const experience: Experience[] = [
     period: '2024–2025',
     engagement: 'Contract',
     mark: 'sg',
+    icon: 'local_shipping',
     discipline: 'Payments & performance',
     summary: 'Worked on the ASP.NET Core application that handled package invoices, payments, and customer sign-in.',
     highlights: [

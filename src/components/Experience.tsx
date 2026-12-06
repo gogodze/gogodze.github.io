@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { experience, profile } from "../constants/portfolio";
 import { ButtonLink } from "./ui/Button";
 import Icon from "./ui/Icon";
+import NotePanel from "./ui/NotePanel";
 import TagList from "./ui/TagList";
 import "./experience.css";
 
@@ -52,26 +53,38 @@ export default function Experience() {
             Explore my experience
           </ButtonLink>
         </div>
-        <aside className="experience-summary" aria-label="Experience at a glance">
-          <div className="experience-summary-monogram" aria-hidden="true">
-            dg<span>.</span>
-            <Icon name="add" className="experience-summary-cross" size={20} />
-          </div>
-          <dl>
+        <NotePanel
+          as="aside"
+          className="experience-summary"
+          aria-label="Experience at a glance"
+          label="profile.txt"
+          headerEnd={<Icon name="code" size={14} />}
+          footer={(
+              <>
+              <span>
+                Experience
+              </span>
+                <span>
+                ISO-8859 <Icon name="language" size={12} />
+              </span>
+              </>
+          )}
+        >
+          <dl className="note-body experience-summary-fields">
             <div>
-              <dt>BASED IN</dt>
+              <dt>Based in</dt>
               <dd>{profile.location}</dd>
             </div>
             <div>
-              <dt>MY FOCUS</dt>
+              <dt>Focus</dt>
               <dd>Full-stack development</dd>
             </div>
             <div>
-              <dt>CORE TOOLKIT</dt>
+              <dt>Core toolkit</dt>
               <dd>C# / .NET / React</dd>
             </div>
           </dl>
-        </aside>
+        </NotePanel>
       </section>
 
       <section
@@ -89,11 +102,13 @@ export default function Experience() {
           {experience.map((entry) => (
             <li className="experience-entry" key={entry.company}>
               <div
-                className={entry.logo ? "experience-entry-brand has-logo" : "experience-entry-brand"}
+                className={entry.logo || entry.icon ? "experience-entry-brand has-artwork" : "experience-entry-brand"}
                 aria-hidden="true"
               >
                 {entry.logo ? (
                   <img src={entry.logo} alt="" width="36" height="36" />
+                ) : entry.icon ? (
+                  <Icon name={entry.icon} size={24} />
                 ) : (
                   <>{entry.mark}<span>.</span></>
                 )}

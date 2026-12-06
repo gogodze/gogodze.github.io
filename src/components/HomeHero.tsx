@@ -53,9 +53,9 @@ export default function HomeHero() {
           </div>
         </div>
         <div className="hero-bottom">
-          <span>
-            <span className="location-mark" /> Tbilisi, Georgia
-          </span>
+          {/*<span>*/}
+          {/*  <span className="location-mark" /> Tbilisi, Georgia*/}
+          {/*</span>*/}
           <div className="stack-items">
             <span>
               <b className="dotnet" aria-hidden="true">.N</b> .NET
@@ -76,9 +76,9 @@ export default function HomeHero() {
               <Icon name="code" size={21} /> Python
             </span>
           </div>
-          <a href="#work">
-            Scroll <Icon name="arrow_downward" size={13} />
-          </a>
+          {/*<a href="#work">*/}
+          {/*  Scroll <Icon name="arrow_downward" size={13} />*/}
+          {/*</a>*/}
         </div>
       </div>
     </section>

@@ -17,6 +17,7 @@ const glyphs = {
   language: "\uEA07",
   layers: "\uE53B",
   light_mode: "\uE518",
+  local_shipping: "\uE558",
   mail: "\uE159",
   menu: "\uE5D2",
   terminal: "\uEB8E",
