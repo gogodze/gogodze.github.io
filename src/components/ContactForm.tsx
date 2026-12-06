@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import emailjs from "@emailjs/browser";
+import { Button } from "./ui/Button";
 
 type ContactFormProps = {
   onSent?: () => void;
@@ -93,22 +94,9 @@ export default function ContactForm({ onSent }: ContactFormProps) {
         />
       </label>
       <div className="contact-form-actions">
-        <button type="submit" className="button" disabled={loading}>
+        <Button type="submit" disabled={loading} endIcon="arrow_outward">
           {loading ? "Sending…" : "Send message"}
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 18 18 6M6 6h12v12" />
-          </svg>
-        </button>
+        </Button>
         <p
           className={`contact-form-status${status !== "idle" ? ` is-${status}` : ""}`}
           role="status"

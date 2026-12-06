@@ -16,7 +16,7 @@ try {
     root,
     publicDir: false,
     build: {
-      ssr: "src/prerender.jsx",
+      ssr: "src/prerender.tsx",
       outDir: renderer,
       rollupOptions: { output: { entryFileNames: "prerender.mjs" } },
     },

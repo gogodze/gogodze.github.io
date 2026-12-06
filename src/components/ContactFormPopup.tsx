@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import ContactForm from "./ContactForm";
+import { Button } from "./ui/Button";
 
 type ContactFormPopupProps = {
   open: boolean;
@@ -47,20 +48,7 @@ export default function ContactFormPopup({ open, onClose }: ContactFormPopupProp
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
-      </button>
+      <Button variant="plain" className="modal-close" aria-label="Close" onClick={onClose} startIcon="close" />
       <div className="contact-popup-head">
         <h2 id={titleId}>
           Let’s talk

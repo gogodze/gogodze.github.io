@@ -12,7 +12,6 @@ export const profile = {
   location: 'Tbilisi, Georgia',
   jobTitle: 'Full-stack Software Developer',
   skills: ['.NET', 'Blazor', 'React', 'Kubernetes', 'DevOps'],
-  studio: { name: 'Studio Kvali', url: 'https://studiokvali.com/' },
   intro: 'I build web interfaces, APIs, and the infrastructure they run on.',
   email: 'david@gogodze.dev',
   github: 'https://github.com/gogodze',

@@ -1,3 +1,4 @@
+import Icon from "./ui/Icon";
 import "./faq.css";
 
 const questions = [
@@ -29,7 +30,7 @@ export default function FaqSection() {
           <details key={question}>
             <summary>
               {question}
-              <span className="faq-toggle" aria-hidden="true">+</span>
+              <Icon name="add" className="faq-toggle" size={22} />
             </summary>
             <p>{answer}</p>
           </details>

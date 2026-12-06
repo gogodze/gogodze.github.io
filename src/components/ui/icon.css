@@ -1,0 +1,21 @@
+@font-face {
+  font-family: "Material Symbols Outlined";
+  src: url("../../assets/fonts/material-symbols-outlined.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+}
+
+.material-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: nowrap;
+}
