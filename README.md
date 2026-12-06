@@ -1,8 +1,12 @@
-# React + Vite
+# gogodze.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Davit Gogodze’s portfolio, built with React, TypeScript, and Vite and deployed to GitHub Pages.
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+`npm run build` generates static HTML for the pages and project routes, along with the sitemap and `llms.txt`, in `dist/`. Use `npm run preview` to check that production build locally. Run `npm run lint` and `npm run typecheck` for source checks.
+
+Portfolio content lives in `src/constants/portfolio.ts`, and page metadata and routes live in `src/site.ts`.

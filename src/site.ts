@@ -80,9 +80,4 @@ export const person = {
   },
   knowsAbout: profile.skills,
   sameAs: [profile.github, profile.linkedin],
-  affiliation: {
-    "@type": "Organization",
-    name: profile.studio.name,
-    url: profile.studio.url,
-  },
 };

@@ -423,12 +423,12 @@
   color: var(--muted);
   margin-top: 4px;
 }
-.contact-github > svg {
+.contact-github > .material-icon {
   margin-left: auto;
   color: var(--muted);
   transition: transform 0.2s;
 }
-.contact-github:hover > svg {
+.contact-github:hover > .material-icon {
   transform: translate(2px, -2px);
 }
 .contact-local {
