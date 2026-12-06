@@ -10,8 +10,6 @@ const navigation = [
   { kind: "contact", href: "/contact/", label: "Contact" },
 ];
 
-const projectCount = String(projects.length).padStart(2, "0");
-
 export default function SiteHeader({ pageKind }: { pageKind: Page["kind"] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dark, setDark] = useState(true);
