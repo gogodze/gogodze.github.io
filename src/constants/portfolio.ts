@@ -103,7 +103,7 @@ export const experience: Experience[] = [
     logo: mavefundLogo,
     role: 'Frontend React Developer',
     period: '2022',
-    engagement: 'Freelance via Upwork',
+    engagement: 'Freelance',
     mark: 'mf',
     discipline: 'Charting & account flows',
     summary: 'Worked on a stock-analysis web application as a React developer through Upwork.',
