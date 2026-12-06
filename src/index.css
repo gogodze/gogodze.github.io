@@ -86,13 +86,13 @@ html:not(.light-mode) .site {
 .wordmark {
   display: flex;
   align-items: center;
-  font-size: 33px;
-  font-weight: 750;
-  letter-spacing: -2.5px;
-  line-height: 1;
 }
-.wordmark > span:first-child {
-  color: #5c895a;
+.site-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 .wordmark-line {
   height: 21px;
@@ -859,8 +859,9 @@ h2 {
   font-size: 14px;
   font-weight: 600;
 }
-.footer .wordmark {
-  font-size: 31px;
+.footer-brand .site-logo {
+  width: 32px;
+  height: 32px;
 }
 .footer-time {
   font-family: "IBM Plex Mono", monospace;
@@ -1299,8 +1300,9 @@ html:not(.light-mode) .contact-right > .button {
     height: 76px;
     column-gap: 8px;
   }
-  .header .wordmark {
-    font-size: 32px;
+  .header .site-logo {
+    width: 32px;
+    height: 32px;
   }
   .header .wordmark-line {
     display: block;

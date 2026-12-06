@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { profile } from "../../constants/portfolio";
 import { type Page } from "../../site";
 import { Button, ButtonLink } from "../ui/Button";
+import SiteLogo from "./SiteLogo";
 
 const navigation = [
   { kind: "experience", href: "/experience/", label: "Experience" },
@@ -36,7 +37,7 @@ export default function SiteHeader({ pageKind }: { pageKind: Page["kind"] }) {
   return (
     <header className="header shell">
       <a className="wordmark" href="/" aria-label={`${profile.name} home`}>
-        dg<span>.</span>
+        <SiteLogo />
         <span className="wordmark-line" />
         <span className="wordmark-name">{profile.name}</span>
       </a>
