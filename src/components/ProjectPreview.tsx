@@ -8,15 +8,19 @@ export default function ProjectPreview({
   preview: NonNullable<Project["preview"]>;
   decorative?: boolean;
 }) {
+  const Frame = preview.label ? "div" : "figure";
+
   return (
-    <div className="project-preview" aria-hidden={decorative || undefined}>
-      <div className="browser-bar" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <div><Icon name="language" size={8} />{preview.label}</div>
-        <Icon name="arrow_outward" size={10} />
-      </div>
+    <Frame className={preview.label ? "project-preview" : "project-preview project-photo"} aria-hidden={decorative || undefined}>
+      {preview.label && (
+        <div className="browser-bar" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <div><Icon name="language" size={8} />{preview.label}</div>
+          <Icon name="arrow_outward" size={10} />
+        </div>
+      )}
       <img
         className="project-screenshot"
         src={preview.image}
@@ -25,6 +29,6 @@ export default function ProjectPreview({
         height={preview.height}
         loading={decorative ? "lazy" : "eager"}
       />
-    </div>
+    </Frame>
   );
 }

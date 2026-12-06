@@ -3,6 +3,7 @@ import zebracraftScreenshot from "../assets/projects/zebracraft.webp";
 import storeScreenshot from "../assets/projects/store.webp";
 import bloomaromaScreenshot from "../assets/projects/bloomaroma.webp";
 import boxingScreenshot from "../assets/projects/boxing.webp";
+import homelabPhoto from "../assets/projects/homelab.webp";
 import enginiLogo from "../assets/employers/engini.png";
 import childFamilySocietyLogo from "../assets/employers/child-family-society.png";
 import childrenOfGeorgiaLogo from "../assets/employers/children-of-georgia.png";
@@ -123,7 +124,7 @@ export type Project = {
   notes: string[];
   preview?: {
     image: string;
-    label: string;
+    label?: string;
     alt: string;
     width: number;
     height: number;
@@ -141,8 +142,9 @@ export const projects: Project[] = [
     notes: [
       "The site gives the gym a place to publish its training timetable and membership information in Georgian and English.",
       "I built an interactive boxing ring for the homepage and organized the practical information into pages visitors can reach when they want to check a class or membership.",
+      "Pages are prerendered at build time for fast loading and SEO, and the site runs on my own Kubernetes cluster.",
     ],
-    tags: ["3D", "Bilingual"],
+    tags: ["React", "TypeScript", "Three.js", "Tailwind CSS", "Kubernetes"],
     preview: {
       image: boxingScreenshot,
       label: "mmboxingclub.ge",
@@ -156,12 +158,12 @@ export const projects: Project[] = [
     id: "bloomaroma",
     title: "BloomAroma",
     type: "Production support",
-    description: "I helped deploy and maintain the live application using Kubernetes and Traefik, worked with the business owner on maintenance, and fixed backend and integration bugs.",
+    description: "I helped deploy and maintain a live fragrance catalogue with Docker, Kubernetes, Traefik, and Nginx, and fixed backend and integration bugs in production.",
     notes: [
       "BloomAroma is a live fragrance catalogue. My role was production support, working with the owner on deployments, hosting, and maintenance.",
-      "I helped set up the Kubernetes deployment and Traefik routing. I also investigated and fixed backend and integration bugs as they came up in production.",
+      "I helped containerize the app with Docker, set up the Kubernetes deployment with Traefik routing and Nginx, and investigated and fixed backend and integration bugs as they came up in production.",
     ],
-    tags: ["Kubernetes", "Traefik"],
+    tags: ["Docker", "Kubernetes", "Traefik", "Nginx"],
     preview: {
       image: bloomaromaScreenshot,
       label: "bloomaroma.ge",
@@ -174,14 +176,14 @@ export const projects: Project[] = [
   {
     id: "zebracraft",
     title: "Zebracraft",
-    type: "3D printing · Full-stack",
-    description: "I designed a modular .NET backend with ASP.NET Identity and PostgreSQL, containerized the application with Docker, and deployed it using Kubernetes and Traefik.",
+    type: "Own business · Full-stack",
+    description: "I built and run Zebracraft, my own 3D printing business in Tbilisi: a Blazor and .NET platform with a modular backend, PostgreSQL, and a Kubernetes deployment I manage myself.",
     notes: [
-      "Zebracraft is a web platform for custom 3D printing, with a catalogue that lets customers browse models before getting in touch.",
-      "On the backend, I organized the domain around separate modules and used MediatR to keep reads and writes separate. EF Core and PostgreSQL handle persistence, and ASP.NET Identity and JWT handle authentication.",
+      "Zebracraft is my own working 3D printing business. The site has a catalogue that lets customers browse models and get in touch to order, with delivery across Tbilisi.",
+      "On the backend, I organized the domain around separate modules and used MediatR to keep reads and writes separate. EF Core and PostgreSQL handle persistence, and ASP.NET Identity and JWT handle authentication, with the ASP.NET Core Data Protection API securing keys and tokens.",
       "I packaged the application with Docker and deployed it on Kubernetes. Traefik routes public traffic to the application.",
     ],
-    tags: ["ASP.NET Core", "PostgreSQL", "Kubernetes"],
+    tags: ["ASP.NET Core", "Blazor", "PostgreSQL", "Docker", "Kubernetes", "Data protection", "MediatR"],
     preview: {
       image: zebracraftScreenshot,
       label: "zebracraft.xyz",
@@ -195,12 +197,12 @@ export const projects: Project[] = [
     id: "store",
     title: "Store Project",
     type: "Commerce · Open source",
-    description: "I built a .NET store backend using vertical slice architecture, EF Core, and SQLite, added token-based authentication, and packaged it for deployment with Docker.",
+    description: "An open-source .NET store backend built with vertical slice architecture and CQRS, EF Core with SQLite, token-based authentication, and a Docker setup shared by the live demo and local development.",
     notes: [
-      "Store Project is an open-source commerce application. I grouped features into vertical slices and used MediatR to separate commands from queries.",
-      "I chose SQLite with EF Core for a lightweight setup. I added token-based authentication and packaged the app with Docker so the demo and local setup could use the same deployment approach.",
+      "Store Project is an open-source commerce application. I grouped features into vertical slices and used MediatR to separate commands from queries, so each feature lives in one place and is easy to change.",
+      "I chose SQLite with EF Core for a lightweight setup. I added token-based authentication and packaged the app with Docker so the demo and local setup use the same deployment approach.",
     ],
-    tags: ["ASP.NET Core", "EF Core", "SQLite"],
+    tags: ["ASP.NET Core", "EF Core", "MediatR", "SQLite", "Docker"],
     preview: {
       image: storeScreenshot,
       label: "store.gogodze.dev",
@@ -222,5 +224,11 @@ export const homelab: Project = {
     "The homelab is where I practice the operational side of running software. I use it to work through containerized deployments, service routing, and day-to-day server administration.",
     "It gives me a place to try changes in a setup I control and understand how the pieces fit together before I use similar approaches in production.",
   ],
-  tags: ["Linux", "Docker", "Kubernetes", "DevOps"],
+  tags: ["Linux", "Docker", "Kubernetes", "DevOps", "OpenWrt", "Networking", "IoT", "MicroControllers"],
+  preview: {
+    image: homelabPhoto,
+    alt: "Green LabRax homelab rack with two mini PCs, an Ethernet switch, and patch cables",
+    width: 1600,
+    height: 1316,
+  },
 };
