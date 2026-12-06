@@ -44,7 +44,7 @@ export default function SiteHeader({ pageKind }: { pageKind: Page["kind"] }) {
       </a>
       <nav id="main-navigation" className={menuOpen ? "navigation open" : "navigation"} aria-label="Main navigation">
         <a href={pageKind === "home" ? "#work" : "/#work"} onClick={closeMenu}>
-          Work <span aria-hidden="true">{projectCount}</span>
+          Work
         </a>
         {navigation.map(({ kind, href, label }) => (
           <a key={kind} href={href} aria-current={pageKind === kind ? "page" : undefined} onClick={closeMenu}>
