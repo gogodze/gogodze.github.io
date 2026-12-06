@@ -13,7 +13,7 @@
 ## Projects
 
 - [MM Boxing Club](https://gogodze.dev/projects/mm-boxing-club/): I built a Georgian and English website for a boxing gym in Tbilisi, with an interactive 3D ring, a class timetable, and membership information.
-- [BloomAroma](https://gogodze.dev/projects/bloomaroma/): I helped deploy and maintain the live application using Kubernetes and Traefik, worked with the business owner on maintenance, and fixed backend and integration bugs.
-- [Zebracraft](https://gogodze.dev/projects/zebracraft/): I designed a modular .NET backend with ASP.NET Identity and PostgreSQL, containerized the application with Docker, and deployed it using Kubernetes and Traefik.
-- [Store Project](https://gogodze.dev/projects/store/): I built a .NET store backend using vertical slice architecture, EF Core, and SQLite, added token-based authentication, and packaged it for deployment with Docker.
+- [BloomAroma](https://gogodze.dev/projects/bloomaroma/): I helped deploy and maintain a live fragrance catalogue with Docker, Kubernetes, Traefik, and Nginx, and fixed backend and integration bugs in production.
+- [Zebracraft](https://gogodze.dev/projects/zebracraft/): I built and run Zebracraft, my own 3D printing business in Tbilisi: a Blazor and .NET platform with a modular backend, PostgreSQL, and a Kubernetes deployment I manage myself.
+- [Store Project](https://gogodze.dev/projects/store/): An open-source .NET store backend built with vertical slice architecture and CQRS, EF Core with SQLite, token-based authentication, and a Docker setup shared by the live demo and local development.
 - [Homelab](https://gogodze.dev/projects/homelab/): I run a homelab to self-host services, manage Linux servers, and try out deployment setups.
