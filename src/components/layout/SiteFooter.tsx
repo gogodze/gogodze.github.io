@@ -5,7 +5,7 @@ export default function SiteFooter({ time, year }: { time: string; year: number 
   return (
     <footer className="footer shell">
       <a className="footer-brand" href="/" aria-label={`${profile.name} home`}>
-        <span className="wordmark" aria-hidden="true">dg<span>.</span></span>
+        {/*<SiteLogo />*/}
         <span>{profile.name}</span>
       </a>
       <span className="footer-time">
