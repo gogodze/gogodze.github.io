@@ -14,7 +14,14 @@ export default function ProjectGallery() {
                     </h2>
                     <p>A few things I’ve built, broken, and made better.</p>
                 </div>
-                <ButtonLink href={projectPath(homelab)} variant="text" endIcon="arrow_forward" iconSize={15}>
+                <ButtonLink
+                    href={projectPath(homelab)}
+                    variant="accent"
+                    size="touch"
+                    className="homelab-link"
+                    endIcon="arrow_forward"
+                    iconSize={16}
+                >
                     My homelab
                 </ButtonLink>
             </div>
