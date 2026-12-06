@@ -466,6 +466,47 @@ h1 > span {
   border-radius: 2px;
   font-size: 9px !important;
 }
+
+.stack-marquee {
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y; /* vertical page scroll still works on phones */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.stack-marquee.is-dragging { cursor: grabbing; }
+
+.stack-track {
+  display: flex;
+  width: max-content;
+}
+
+.stack-items {
+  display: flex;
+  gap: 32px;
+  padding-right: 32px; /* same as gap, so both copies line up and the loop has no jump */
+}
+
+.stack-marquee { width: 100%; min-width: 0; overflow: hidden; cursor: grab; user-select: none; touch-action: pan-y;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.stack-marquee.is-dragging { cursor: grabbing; }
+.stack-track { display: flex; width: max-content; gap: 0; will-change: transform; }
+.stack-items { display: flex; flex-shrink: 0; gap: 36px; padding: 0 36px 0 0; margin: 0; list-style: none; }
+.stack-items li { display: inline-flex; color: #93a391; transition: color .2s; }
+.stack-items li:hover { color: #e6efe4; }
+
+.stack-items > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hero-bottom > .stack-marquee {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
 .work-section {
   --work-link-gap: 38px;
   padding-top: 57px;
