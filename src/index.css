@@ -74,9 +74,14 @@ html:not(.light-mode) .site {
 }
 .header {
   height: 104px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
-  justify-content: space-between;
+  column-gap: clamp(16px, 2.5vw, 36px);
+}
+.header > .wordmark {
+  justify-self: start;
+  white-space: nowrap;
 }
 .wordmark {
   display: flex;
@@ -104,8 +109,7 @@ html:not(.light-mode) .site {
 .navigation {
   display: flex;
   align-items: center;
-  gap: 32px;
-  margin-left: 38px;
+  gap: clamp(16px, 2.4vw, 32px);
   font-size: 12px;
   font-weight: 500;
 }
@@ -128,7 +132,22 @@ html:not(.light-mode) .site {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  justify-self: end;
+  gap: 10px;
+}
+.header-actions .button {
+  gap: 8px;
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+.header-actions .header-cv {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.header-actions .header-cv:hover {
+  background: var(--panel);
+  border-color: var(--muted);
 }
 .theme-toggle {
   display: grid;
@@ -1091,13 +1110,6 @@ html:not(.light-mode) .contact-right > .button {
   .wordmark .wordmark-name {
     display: none;
   }
-  .navigation {
-    margin-left: 0;
-    gap: 25px;
-  }
-  .header-actions {
-    gap: 13px;
-  }
   .hero-card {
     min-height: 535px;
   }
@@ -1273,27 +1285,33 @@ html:not(.light-mode) .contact-right > .button {
     gap: 8px 20px;
   }
 }
-@media (max-width: 600px) {
-  .shell {
-    width: calc(100% - 32px);
-  }
+@media (max-width: 720px) {
   .header {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
     height: 76px;
+    column-gap: 8px;
   }
-  .wordmark {
+  .header .wordmark {
     font-size: 32px;
   }
-  .wordmark-line {
+  .header .wordmark-line {
     display: block;
-    margin-inline: 14px;
+    margin-inline: 6px;
     height: 18px;
   }
-  .wordmark .wordmark-name {
+  .header .wordmark .wordmark-name {
     display: inline;
     font-size: 10px;
   }
-  .header-contact {
+  .header-actions .header-contact {
     display: none;
+  }
+  .header-actions .header-cv {
+    min-height: 44px;
+    gap: 6px;
+    padding-inline: 9px;
+    margin-right: 2px;
   }
   .mobile-menu {
     display: grid;
@@ -1309,8 +1327,7 @@ html:not(.light-mode) .contact-right > .button {
     display: none;
     position: absolute;
     top: 66px;
-    right: 16px;
-    left: 16px;
+    inset-inline: 0;
     padding: 8px;
     z-index: 20;
     background: var(--paper);
@@ -1334,6 +1351,17 @@ html:not(.light-mode) .contact-right > .button {
   .navigation.open a[aria-current="page"] {
     background: var(--panel);
     border-radius: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .header .wordmark-line,
+  .header .wordmark .wordmark-name {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .shell {
+    width: calc(100% - 32px);
   }
   .hero-card {
     min-height: 0;
