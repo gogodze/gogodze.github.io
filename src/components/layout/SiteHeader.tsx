@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { profile, projects } from "../../constants/portfolio";
+import { profile } from "../../constants/portfolio";
 import { type Page } from "../../site";
 import { Button, ButtonLink } from "../ui/Button";
 
@@ -59,6 +59,15 @@ export default function SiteHeader({ pageKind }: { pageKind: Page["kind"] }) {
           startIcon={dark ? "light_mode" : "dark_mode"}
           iconSize={17}
         />
+        <ButtonLink
+          href="/davit-gogodze-cv-2026.pdf"
+          download
+          className="header-cv"
+          startIcon="arrow_downward"
+          iconSize={15}
+        >
+          Download CV
+        </ButtonLink>
         <ButtonLink href="/contact/" className="header-contact" endIcon="arrow_outward" iconSize={15}>
           Let’s talk
         </ButtonLink>
