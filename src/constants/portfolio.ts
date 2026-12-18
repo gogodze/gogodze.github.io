@@ -1,6 +1,7 @@
 import { type IconName } from "../components/ui/Icon";
 import zebracraftScreenshot from "../assets/projects/zebracraft.webp";
 import storeScreenshot from "../assets/projects/store.webp";
+import studioKvaliScreenshot from "../assets/projects/studio-kvali.webp";
 import bloomaromaScreenshot from "../assets/projects/bloomaroma.webp";
 import boxingScreenshot from "../assets/projects/boxing.webp";
 import homelabPhoto from "../assets/projects/homelab.webp";
@@ -155,6 +156,45 @@ export const projects: Project[] = [
     url: "https://mmboxingclub.ge/en/",
   },
   {
+    id: "studio-kvali",
+    title: "Studio Kvali",
+    type: "Studio website · Design and development",
+    description: "I built the bilingual website for Studio Kvali, my web design and development studio in Tbilisi.",
+    notes: [
+      "The website introduces the studio’s services, shows selected client work, and gives visitors a way to get in touch in English or Georgian.",
+      "I built the site with React and TypeScript, prerendered both languages, and used Three.js for the interactive project showcase.",
+    ],
+    tags: ["React", "TypeScript", "Three.js", "Tailwind CSS"],
+    preview: {
+      image: studioKvaliScreenshot,
+      label: "studiokvali.com",
+      alt: "Studio Kvali’s homepage with the headline Websites with a pulse",
+      width: 1200,
+      height: 675,
+    },
+    url: "https://studiokvali.com/",
+  },
+  {
+    id: "zebracraft",
+    title: "Zebracraft",
+    type: "Own business · Full-stack",
+    description: "I built and run Zebracraft, my own 3D printing business in Tbilisi: a Blazor and .NET platform with a modular backend, PostgreSQL, and a Kubernetes deployment I manage myself.",
+    notes: [
+      "Zebracraft is my own working 3D printing business. The site has a catalogue that lets customers browse models and get in touch to order, with delivery across Tbilisi.",
+      "On the backend, I organized the domain around separate modules and used MediatR to keep reads and writes separate. EF Core and PostgreSQL handle persistence, and ASP.NET Identity and JWT handle authentication, with the ASP.NET Core Data Protection API securing keys and tokens.",
+      "I packaged the application with Docker and deployed it on Kubernetes. Traefik routes public traffic to the application.",
+    ],
+    tags: ["ASP.NET Core", "Blazor", "PostgreSQL", "Docker", "Kubernetes", "Data protection", "MediatR"],
+    preview: {
+      image: zebracraftScreenshot,
+      label: "zebracraft.xyz",
+      alt: "Zebracraft’s English homepage in dark mode featuring a gold 3D-printed star topper",
+      width: 1200,
+      height: 675,
+    },
+    url: "https://zebracraft.xyz",
+  },
+  {
     id: "bloomaroma",
     title: "BloomAroma",
     type: "Production support",
@@ -172,26 +212,6 @@ export const projects: Project[] = [
       height: 675,
     },
     url: "https://bloomaroma.ge/",
-  },
-  {
-    id: "zebracraft",
-    title: "Zebracraft",
-    type: "Own business · Full-stack",
-    description: "I built and run Zebracraft, my own 3D printing business in Tbilisi: a Blazor and .NET platform with a modular backend, PostgreSQL, and a Kubernetes deployment I manage myself.",
-    notes: [
-      "Zebracraft is my own working 3D printing business. The site has a catalogue that lets customers browse models and get in touch to order, with delivery across Tbilisi.",
-      "On the backend, I organized the domain around separate modules and used MediatR to keep reads and writes separate. EF Core and PostgreSQL handle persistence, and ASP.NET Identity and JWT handle authentication, with the ASP.NET Core Data Protection API securing keys and tokens.",
-      "I packaged the application with Docker and deployed it on Kubernetes. Traefik routes public traffic to the application.",
-    ],
-    tags: ["ASP.NET Core", "Blazor", "PostgreSQL", "Docker", "Kubernetes", "Data protection", "MediatR"],
-    preview: {
-      image: zebracraftScreenshot,
-      label: "zebracraft.xyz",
-      alt: "Zebracraft homepage showing a purple and green 3D-printed vase",
-      width: 1200,
-      height: 675,
-    },
-    url: "https://zebracraft.xyz",
   },
   {
     id: "store",

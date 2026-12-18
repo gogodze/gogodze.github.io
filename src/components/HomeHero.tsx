@@ -10,10 +10,10 @@ export default function HomeHero() {
             <div className="hero-card">
                 <div className="hero-grid" aria-hidden="true"/>
                 <div className="hero-content">
-                    <div className="available">
-                        <span className="available-dot" aria-hidden="true"/> Open to interesting projects <Icon
-                        name="arrow_outward" size={12}/>
-                    </div>
+                    {/*<div className="available">*/}
+                    {/*    <span className="available-dot" aria-hidden="true"/> Open to interesting projects <Icon*/}
+                    {/*    name="arrow_outward" size={12}/>*/}
+                    {/*</div>*/}
                     <div className="hero-intro">INDEPENDENT DEVELOPER &amp; CREATIVE THINKER</div>
                     <h1>
                         Good code.
